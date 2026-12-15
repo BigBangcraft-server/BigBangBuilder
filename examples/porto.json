@@ -1,0 +1,477 @@
+{
+ "origin": [
+  -24,
+  -1,
+  -3
+ ],
+ "size": [
+  49,
+  25,
+  50
+ ],
+ "parts": [
+  {
+   "kind": "box",
+   "id": "jardim",
+   "at": [
+    -24,
+    0,
+    -3
+   ],
+   "to": [
+    48,
+    0,
+    49
+   ],
+   "block": "moss_block"
+  },
+  {
+   "kind": "house",
+   "id": "mercado",
+   "at": [
+    -10,
+    0,
+    10
+   ],
+   "block": "smooth_sandstone",
+   "rotation": 180
+  },
+  {
+   "kind": "house",
+   "id": "banco",
+   "at": [
+    10,
+    0,
+    10
+   ],
+   "block": "quartz_bricks",
+   "rotation": 180,
+   "roof": "dark_prismarine"
+  },
+  {
+   "kind": "house",
+   "id": "pousada",
+   "at": [
+    10,
+    0,
+    31
+   ],
+   "block": "birch_planks",
+   "roof": "red_nether_bricks"
+  },
+  {
+   "kind": "house",
+   "id": "biblioteca",
+   "at": [
+    -10,
+    0,
+    31
+   ],
+   "block": "bricks"
+  },
+  {
+   "kind": "road",
+   "id": "avenida",
+   "path": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     40
+    ]
+   ],
+   "radius": 2,
+   "block": [
+    "stone_bricks",
+    "andesite",
+    "stone_bricks",
+    "mossy_stone_bricks"
+   ]
+  },
+  {
+   "kind": "road",
+   "id": "rua",
+   "path": [
+    [
+     -21,
+     0,
+     20
+    ],
+    [
+     21,
+     0,
+     20
+    ]
+   ],
+   "radius": 2,
+   "block": [
+    "stone_bricks",
+    "andesite",
+    "stone_bricks",
+    "mossy_stone_bricks"
+   ]
+  },
+  {
+   "id": "praca",
+   "kind": "cylinder",
+   "radius": 5,
+   "height": 1,
+   "block": "smooth_sandstone",
+   "at": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "id": "passagem-10",
+   "kind": "road",
+   "path": [
+    [
+     -10,
+     0,
+     15
+    ],
+    [
+     -10,
+     0,
+     26
+    ]
+   ],
+   "radius": 1,
+   "block": [
+    "stone_bricks",
+    "andesite",
+    "stone_bricks",
+    "mossy_stone_bricks"
+   ]
+  },
+  {
+   "id": "arvore-10_5",
+   "kind": "tree",
+   "at": [
+    -20,
+    1,
+    5
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "arvore-10_15",
+   "kind": "tree",
+   "at": [
+    -20,
+    1,
+    15
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "arvore-10_25",
+   "kind": "tree",
+   "at": [
+    -20,
+    1,
+    25
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "arvore-10_35",
+   "kind": "tree",
+   "at": [
+    -20,
+    1,
+    35
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "passagem10",
+   "kind": "road",
+   "path": [
+    [
+     10,
+     0,
+     15
+    ],
+    [
+     10,
+     0,
+     26
+    ]
+   ],
+   "radius": 1,
+   "block": [
+    "stone_bricks",
+    "andesite",
+    "stone_bricks",
+    "mossy_stone_bricks"
+   ]
+  },
+  {
+   "id": "arvore10_5",
+   "kind": "tree",
+   "at": [
+    20,
+    1,
+    5
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "arvore10_15",
+   "kind": "tree",
+   "at": [
+    20,
+    1,
+    15
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "arvore10_25",
+   "kind": "tree",
+   "at": [
+    20,
+    1,
+    25
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "arvore10_35",
+   "kind": "tree",
+   "at": [
+    20,
+    1,
+    35
+   ],
+   "height": 6,
+   "block": "dark_oak_planks"
+  },
+  {
+   "id": "poste0",
+   "kind": "blocks",
+   "rows": [
+    [
+     -4,
+     1,
+     17,
+     "stone_bricks"
+    ],
+    [
+     -4,
+     2,
+     17,
+     "dark_oak_log"
+    ],
+    [
+     -4,
+     3,
+     17,
+     "dark_oak_log"
+    ],
+    [
+     -4,
+     4,
+     17,
+     "lantern"
+    ]
+   ]
+  },
+  {
+   "id": "poste1",
+   "kind": "blocks",
+   "rows": [
+    [
+     4,
+     1,
+     17,
+     "stone_bricks"
+    ],
+    [
+     4,
+     2,
+     17,
+     "dark_oak_log"
+    ],
+    [
+     4,
+     3,
+     17,
+     "dark_oak_log"
+    ],
+    [
+     4,
+     4,
+     17,
+     "lantern"
+    ]
+   ]
+  },
+  {
+   "id": "poste2",
+   "kind": "blocks",
+   "rows": [
+    [
+     -4,
+     1,
+     23,
+     "stone_bricks"
+    ],
+    [
+     -4,
+     2,
+     23,
+     "dark_oak_log"
+    ],
+    [
+     -4,
+     3,
+     23,
+     "dark_oak_log"
+    ],
+    [
+     -4,
+     4,
+     23,
+     "lantern"
+    ]
+   ]
+  },
+  {
+   "id": "poste3",
+   "kind": "blocks",
+   "rows": [
+    [
+     4,
+     1,
+     23,
+     "stone_bricks"
+    ],
+    [
+     4,
+     2,
+     23,
+     "dark_oak_log"
+    ],
+    [
+     4,
+     3,
+     23,
+     "dark_oak_log"
+    ],
+    [
+     4,
+     4,
+     23,
+     "lantern"
+    ]
+   ]
+  }
+ ],
+ "lots": [
+  {
+   "id": "mercado",
+   "bounds": [
+    -16,
+    5,
+    -4,
+    15
+   ],
+   "district": "center"
+  },
+  {
+   "id": "banco",
+   "bounds": [
+    4,
+    5,
+    16,
+    15
+   ],
+   "district": "center"
+  },
+  {
+   "id": "pousada",
+   "bounds": [
+    4,
+    26,
+    16,
+    36
+   ],
+   "district": "center"
+  },
+  {
+   "id": "biblioteca",
+   "bounds": [
+    -16,
+    26,
+    -4,
+    36
+   ],
+   "district": "center"
+  }
+ ],
+ "routes": {
+  "mercado": [
+   [
+    0,
+    0,
+    20
+   ],
+   [
+    -10,
+    0,
+    10
+   ]
+  ],
+  "banco": [
+   [
+    0,
+    0,
+    20
+   ],
+   [
+    10,
+    0,
+    10
+   ]
+  ],
+  "pousada": [
+   [
+    0,
+    0,
+    20
+   ],
+   [
+    10,
+    0,
+    31
+   ]
+  ],
+  "biblioteca": [
+   [
+    0,
+    0,
+    20
+   ],
+   [
+    -10,
+    0,
+    31
+   ]
+  ]
+ }
+}
