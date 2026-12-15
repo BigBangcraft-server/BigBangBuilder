@@ -2,7 +2,7 @@
 
 # Primeiros passos no Linux
 
-Se você quer apenas as construções, vá direto à [**galeria**](gallery.md). Este repositório de documentação traz guias, imagens de referência e schematics. Para recriar um projeto, use uma instalação separada do BigBangBuilder 1.0.0-rc1. O motor, o cliente Minecraft, o servidor e os mundos de teste privados ficam fora deste repositório.
+O repositório inclui o motor, os adaptadores Java e os geradores das construções. Para baixar apenas os arquivos prontos, visite a [**galeria**](gallery.md). Forneça sua própria instalação do jogo para compilar os exemplos.
 
 ## Requisitos por tarefa
 
@@ -14,34 +14,35 @@ Se você quer apenas as construções, vá direto à [**galeria**](gallery.md). 
 | Compilar o núcleo a partir do código-fonte | C++17, OpenMP, Make |
 | Testar em jogo | Fabric 1.21.1 com Java 21 e Fabric API, ou Paper 26.3 com Java 25. O laboratório também exige um cliente compatível. |
 
-## 1 · Instalar a candidata local
+## 1 · Compilar a partir do código-fonte
 
-Se o BigBangBuilder já está instalado, siga para a etapa 2. Estes comandos usam o instalador Linux offline preparado com a RC. Execute na pasta que contém o instalador de confiança e seu arquivo de verificação. Ajuste o caminho do catálogo.
-
-```bash
-app=BigBangBuilder-1.0.0-rc1-linux-x64-offline.pyz
-prefix="$HOME/BigBangBuilder-Linux"
-jar="$HOME/Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar"
-sha256sum -c BigBangBuilder-1.0.0-rc1-linux-x64-offline.sha256
-python3.12 -I "$app" verificar
-python3.12 -I "$app" instalar --prefix "$prefix" --jar "$jar"
-python3.12 -I "$app" diagnostico --prefix "$prefix" --jar "$jar"
-```
-
-O instalador offline inclui 32 pacotes Python. Mantenha o JAR do cliente acessível para consultar os blocos e as texturas. A paleta do Paper é resolvida no destino. Confira se o ambiente, o núcleo de blocos, o renderizador e o catálogo foram detectados. A disponibilidade do isolamento ainda precisa ser confirmada com um teste de execução.
-
-## 2 · Gerar perfis
+Instale Git, Python 3.12 com venv, Make, g++, OpenMP, bubblewrap e libseccomp. A geração procedural usa o Python do sistema e precisa de namespaces de usuário. Ajuste `BBB_JAR` para o caminho absoluto do cliente vanilla 1.21.1 antes de rodar os testes. Execute os comandos na mesma sessão do terminal.
 
 ```bash
-profiles="$prefix/profiles"
-python3.12 -I "$app" perfis --prefix "$prefix" --jar "$jar" --saida "$profiles"
+git clone https://github.com/BigBangcraft-server/BigBangBuilder.git
+cd BigBangBuilder
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -c constraints.txt pytest
+export BBB_JAR="$HOME/Documents/curseforge/minecraft/Install/versions/1.21.1/1.21.1.jar"
+test -r "$BBB_JAR" && make test test-contract
 ```
 
-Use uma pasta de saída nova. Em uma instalação existente com apenas o `bbbctl.py`, o comando equivalente para um único perfil é
+O Make compila `build/voxel` e `build/view`, executa o pytest e testa três clientes MCP locais. Confira o resumo de testes e o relatório JSON com as 78 ferramentas. Se o isolamento falhar, confira a política de namespaces do sistema antes de executar geradores.
+
+## 2 · Gerar os perfis locais
+
+Use uma pasta nova para os perfis. O comando grava arquivos em `local/profiles` e preserva as configurações dos clientes. Gere os perfis novamente caso mova o repositório.
 
 ```bash
-python3.12 /path/to/bbbctl.py --prefix "$prefix" setup generic --jar "$jar" --output /path/to/new-generic.json
+mkdir -p local/profiles
+for client in codex claude generic
+do
+  ext=json
+  if [ "$client" = codex ]; then ext=toml; fi
+  .venv/bin/python bbbctl.py --prefix "$PWD/local" setup "$client" --jar "$BBB_JAR" --output "$PWD/local/profiles/$client.$ext"
+done
 ```
+
 
 | Cliente | Perfil | Como conectar |
 | --- | --- | --- |
@@ -59,7 +60,24 @@ Abra uma conversa nova e peça ao cliente para executar este teste.
 
 O teste completo está na [oficina](workshop.md). O arquivo do Centro criado na validação interna está disponível diretamente como [schematic base](../../showcase/base/center.schem). Para baixar as construções prontas não é preciso ter a RC instalada.
 
-Se a RC não estiver disponível para você, comece pela galeria. O instalador citado aqui é um artefato local de teste e não está anexado ao repositório público.
+## 4 · Recriar o Centro Pokémon
+
+O [script de reprodução](../../showcase/rebuild.py) inicia o processo definido no perfil. Use apenas o JSON local que acabou de conferir. Ele abre um projeto novo, valida os trajetos, compila, lê o schematic e renderiza duas vistas. Funciona sem conectar a um mundo.
+
+```bash
+.venv/bin/python -I showcase/rebuild.py "$PWD/local/profiles/generic.json" center
+```
+
+Para o Centro, confira `9791` blocos e `"matches": true`. Troque `center` por `castle`, `village`, `house` ou `ridge` para testar os outros geradores. O resultado informa o caminho do arquivo. A comparação usa SHA-256 contra a coluna Base da galeria. As versões convertidas para um servidor podem ter hashes diferentes.
+
+## 5 · Compilar os adaptadores opcionais
+
+- `make fabric` usa o JDK 21 em `BBB_JAVA21` e gera o mod em `bridge/build/libs/`.
+- `make paper` usa o JDK 25 em `BBB_JAVA25` e gera o plugin em `paper/build/libs/`.
+- `make studio` compila o inspetor de teste em `studio/build/inspector.jar`. Defina `BBB_INSTALL` como a raiz da instalação local com `versions/26.3`, `assets` e `libraries`.
+- `make dist` reúne os testes e as três compilações e grava o ZIP da candidata e os checksums em `dist/`.
+
+O Gradle pode baixar dependências no primeiro uso. Consulte [servidores](servers.md) antes de conectar um mundo. O repositório mantém também scripts de pesquisa e aceitação que dependem de mundos privados e arquivos históricos da RC. Os hashes desses ensaios correspondem aos pacotes originais. Use a seção 4 para reproduzir a galeria em uma instalação nova.
 
 ---
 
