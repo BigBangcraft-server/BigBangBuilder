@@ -2,6 +2,8 @@
 
 # Valdória · 512 × 512
 
+The [district generator](../../showcase/generators/district.py) uses tile positions to align streets. For the finished revision with the tower changes, use the revision 3 downloads below.
+
 [**Fabric 1.21.1 · ZIP**](../../showcase/fabric/valdoria-r3.zip) · [**Paper 26.3 · ZIP**](../../showcase/paper/valdoria-r3.zip) · [Fabric JSON](../../showcase/fabric/manifest.json) · [Paper JSON](../../showcase/paper/manifest.json)
 
 A city this size is easier to edit as 64 projects. The master tracks which revision of each region belongs in the city. The two archives contain the final 64 schematic files and their placement manifests. They omit project databases, owner records and live-world permissions.

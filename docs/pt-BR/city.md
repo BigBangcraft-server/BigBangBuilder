@@ -2,6 +2,8 @@
 
 # Valdória · 512 × 512
 
+O [gerador de bairros](../../showcase/generators/district.py) usa a posição de cada região para alinhar as ruas. Para obter a revisão final com os ajustes da torre, use os arquivos da revisão 3 abaixo.
+
 [**Fabric 1.21.1 · ZIP**](../../showcase/fabric/valdoria-r3.zip) · [**Paper 26.3 · ZIP**](../../showcase/paper/valdoria-r3.zip) · [Fabric JSON](../../showcase/fabric/manifest.json) · [Paper JSON](../../showcase/paper/manifest.json)
 
 Uma cidade desse porte é mais fácil de editar como 64 projetos. O projeto principal registra a revisão de cada região que compõe a cidade. Os dois pacotes trazem os 64 schematics finais e os manifestos de posicionamento. Bancos de dados, registros de autoria por bloco e permissões do servidor ficam fora dos pacotes.
