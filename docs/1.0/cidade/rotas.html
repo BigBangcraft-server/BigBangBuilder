@@ -1,0 +1,147 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valdória · Caminhos a pé</title>
+<style>
+:root{color-scheme:light;--ink:#142f30;--paper:#f4f1e7;--muted:#516860;--line:#c2ccbe;--teal:#0f5950}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main,header{max-width:1220px;margin:auto;padding:0 4vw}header,nav,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{padding-block:22px;justify-content:space-between;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:.22em}a:hover{color:#9d3a18}
+small,.tag{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+h1,h2{font:normal clamp(46px,5.2vw,82px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:8px 0 16px}
+h2{font-size:clamp(28px,3.5vw,45px)}p{margin:.6em 0 1.1em;max-width:70ch}
+.hero{display:grid;grid-template-columns: minmax(0,1fr) minmax(320px,37%);gap:clamp(26px,4vw,72px);margin:34px 0 46px;align-items:center}
+.intro{grid-column:2;grid-row:1}.maparea{grid-column:1;grid-row:1;min-width:0}
+.frame{border:7px solid var(--ink);background:var(--ink);position:relative;box-shadow:0 5px 0 #c8c9b7}
+canvas{width:100%;display:block;aspect-ratio:1;cursor:crosshair;touch-action:manipulation}
+label{display:block;font-weight:650;margin:10px 0 3px}
+button,select{font:inherit;cursor:pointer;color:var(--ink);border:1px solid #98aca3;border-radius:5px;padding:9px 12px;background:#fffcf4}
+select{width:100%;max-width:100%;text-overflow:ellipsis}
+button:hover{background:#dfeadd}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b55a15;outline-offset:3px}
+#switch{margin-left:auto;padding:5px 10px;font-size:14px}.results{padding:15px 0 12px;border-block:1px solid var(--line);margin:20px 0 12px}
+#distance{font:normal 31px/1.25 Georgia,serif}#coords,#tip,figcaption,.note{font-size:14px;color:var(--muted)}
+#tip{min-height:26px;margin:12px 0 0}#coords{font-family:ui-monospace,monospace;margin-top:7px}
+em{font-style:normal;color:var(--teal)}.line{gap:8px}.line button{font-size:14px}
+section{border-top:1px solid var(--line);padding:28px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.stats b{display:block;font:normal 36px Georgia,serif}.stats div{border-left:3px solid #be6b3d;padding-left:15px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:4px}figcaption{margin:7px 0 15px}
+.download{background:var(--ink);color:white;text-decoration:none;display:inline-block;padding:11px 18px;border-radius:4px}.download:hover{background:#245e58;color:white}
+@media(max-width:820px){.hero{display:flex;flex-direction:column;align-items:stretch;margin-top:22px;gap:20px}.stats{grid-template-columns:1fr 1fr}header{font-size:14px}h1{font-size:44px}.intro,.maparea{min-width:0}#distance{font-size:26px}}
+@media(max-width:540px){.photos{grid-template-columns:1fr;gap:0}header{gap:8px}.line button{padding:8px}.stats div{font-size:14px}}
+</style>
+<header><small>BigBangBuilder &nbsp; / &nbsp; Campo 03</small><nav><a href="index.html">Galeria</a><a href="#prova">Ensaios</a><a href="#arquivos">Arquivos</a></nav></header>
+<main>
+<div class="hero">
+<div class="intro">
+<small>Valdória &nbsp; · &nbsp; 512 × 512</small><h1>Caminhos a pé</h1>
+<p>Escolha dois lugares ou toque no mapa. O traçado segue o piso livre que encontramos nos dois mundos salvos.</p>
+<div class="line"><label for="start">A &nbsp; Partida</label><button id="switch">⇅ Inverter</button></div>
+<select id="start"></select><label for="end">B &nbsp; Chegada</label><select id="end"></select>
+<div class="results" aria-live="polite"><div id="distance"></div><div id="coords"></div></div>
+<div class="line"><button id="near">Entre torres</button><button id="far">Cruzar a cidade</button><button id="zoom">Ampliar rota</button></div>
+</div>
+<div class="maparea"><div class="frame"><canvas id="map" aria-label="Mapa de Valdória com caminho calculado entre A e B. Use os seletores para mudar os pontos." width="1280" height="1280"></canvas></div><p id="tip" role="status"></p></div>
+</div>
+<section id="prova"><small>01 &nbsp; / &nbsp; Inspeção</small><h2>Por dentro das torres</h2>
+<p>Na primeira leitura, oito cantos de duas fortalezas tinham espaço para ficar em pé, mas estavam fechados. Abrimos uma passagem em cada canto e iluminamos o piso. Apenas os setores 3,3 e 4,3 mudaram.</p>
+<div class="photos">
+<figure><a href="rotas-cut-r1.png"><img src="rotas-cut-r1.png" alt="Corte do salão com os cantos isolados em musgo"></a><figcaption>Antes · cinco posições isoladas em cada canto.</figcaption></figure>
+<figure><a href="rotas-cut-r2.png"><img src="rotas-cut-r2.png" alt="Corte com acessos laterais e luzes"></a><figcaption>Depois · quatro novas passagens por fortaleza.</figcaption></figure>
+</div>
+<div class="stats"><div><b>309</b>rotas declaradas</div><div><b>112</b>divisas examinadas</div><div><b>172</b>ambientes acessíveis</div><div><b>16/16</b>percursos em jogo</div></div>
+<div class="photos">
+<figure><a href="rotas-paper-hall.png"><img loading="lazy" src="rotas-paper-hall.png" alt="Carpete vermelho e biblioteca"></a><figcaption>Paper 26.3 · início dos percursos no salão.</figcaption></figure>
+<figure><a href="rotas-fabric-light.png"><img loading="lazy" src="rotas-fabric-light.png" alt="Luz embutida no novo canto da torre"></a><figcaption>Fabric 1.21.1 · chegada à luz da torre.</figcaption></figure>
+</div>
+<p>Em cada plataforma, o personagem andou do salão até os oito cantos depois de reiniciar o jogo. A leitura dos 1.024 chunks confirmou a mesma rede contínua de 235.615 posições em cada mundo.</p>
+<p class="note">O cálculo considera quatro direções, piso completo em Y −58 e dois blocos de ar acima. Pode passar por jardins e salas. A imagem mostra os telhados. Ampliar a rota revela o piso. Esta medição exclui saltos, escadas, voo e alterações futuras no terreno.</p>
+</section>
+<section id="arquivos"><small>02 &nbsp; / &nbsp; Entrega</small><h2>Valdória · revisão 3</h2>
+<p>As duas edições incluem 64 setores editáveis. A ficha artística mantém a versão anterior para que as notas continuem vinculadas às imagens avaliadas.</p>
+<nav><a class="download" download href="rotas-fabric.zip">Fabric 1.21.1 ↓</a><a class="download" download href="rotas-paper.zip">Paper 26.3 ↓</a></nav>
+<p><strong>Para instalações existentes</strong>, colar preservando o ar deixaria as paredes nos vãos. Consulte as <a href="rotas-revisoes.json">64 mudanças com estados anteriores</a> e faça uma prévia por posição em cópia autorizada. Preserve edições de terceiros.</p>
+<nav><a href="rotas.json">Leitura dos mundos</a><a href="rotas-trajetos.json">Caminhadas</a><a href="rotas-base.json">Medição anterior</a><a href="atlas.html">Atlas anterior</a></nav>
+</section>
+</main><script>
+const {floor,tiles}=DATA_HERE, el=id=>document.getElementById(id), canvas=el('map'),ctx=canvas.getContext('2d'),image=new Image(),bits=atob(floor), N=512*512
+const street=i=>!!(bits.charCodeAt(i>>3)&1<<(i&7)), index=(x,z)=>x+z*512, point=n=>[n%512,n>>9], coords=n=>point(n).map(i=>i-256).join(', ')
+const options=[], a=el("start"), b=el("end")
+function option(x,z,label){const n=index(x,z);if(!street(n))throw Error("Piso indisponível");options.push([n,label])}
+for(const t of tiles){
+ const [i,j]=t.tile.split('_').map(Number), label=i+','+j+' · ', lot=['NO','NE','SO','SE']
+ option(i*64+32,j*64+32,label+'Cruzamento')
+ for(const [key,[x,z]] of Object.entries(t.points)){
+  const name=key.startsWith("tower")?"Farol":t.rooms.find(r=>r.route===key)?.room.startsWith('salon')?"Salão":"Casa"
+  option(i*64+x,j*64+z,label+name+" "+lot[+key.at(-1)])
+ }
+ if(j===3&&(i===3||i===4))for(const [x,z,k] of [[4,4,0],[22,4,1],[4,22,2],[22,22,3]])option(i*64+x,j*64+z,label+"Torre "+lot[k])
+}
+for(const select of [a,b])for(const [n,label] of options)select.add(new Option(label,n))
+function route(from,to){
+ const parent=new Int32Array(N).fill(-1),q=new Int32Array(N);parent[from]=from;q[0]=from
+ for(let i=0,count=1;i<count&&parent[to]<0;i++){
+  const cur=q[i]
+  for(const next of [cur+1,cur-1,cur+512,cur-512]){
+   if(next<0||next>=N||parent[next]>=0||!street(next)||Math.abs(next%512-cur%512)>1)continue
+   parent[next]=cur;q[count++]=next
+  }
+ }
+ if(parent[to]<0)return []
+ const way=[to];while(way.at(-1)!==from)way.push(parent[way.at(-1)])
+ return way.reverse()
+}
+let path=[],zoom=false,active=a,box=[0,0,512]
+const base=document.createElement("canvas");base.width=base.height=512
+const bg=base.getContext('2d')
+for(let n=0;n<N;n++){
+ const [x,z]=point(n)
+ bg.fillStyle=street(n)?((x%64>=27&&x%64<=36)||(z%64>=27&&z%64<=36)?"#b2c7be":"#899f87"):"#213d3a"
+ bg.fillRect(x,z,1,1)
+}
+function draw(){
+ if(!image.naturalWidth||!path.length)return
+ const xs=path.map(i=>i%512),zs=path.map(i=>i>>9)
+ const minX=Math.min(...xs),minZ=Math.min(...zs),maxX=Math.max(...xs),maxZ=Math.max(...zs)
+ const size=zoom?Math.min(512,Math.max(22,maxX-minX+16,maxZ-minZ+16)):512
+ const off=(min,max)=>Math.max(0,Math.min(512-size,(min+max+1-size)/2))
+ const u=off(minX,maxX),v=off(minZ,maxZ),s=1280/size;box=[u,v,size]
+ const scale=([x,z])=>[(x+.5-u)*s,(z+.5-v)*s]
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(zoom?base:image,u*(zoom?1:2),v*(zoom?1:2),size*(zoom?1:2),size*(zoom?1:2),0,0,1280,1280)
+ ctx.fillStyle="rgba(15,35,33,.18)";ctx.fillRect(0,0,1280,1280)
+ ctx.beginPath();path.forEach((n,i)=>{const [x,y]=scale(point(n));i?ctx.lineTo(x,y):ctx.moveTo(x,y)})
+ ctx.lineJoin="round";ctx.lineCap="round"
+ for(const [color,w] of [["#112f30",19],["#ffe081",10]]){ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke()}
+ for(const [n,title,color] of [[path[0],'A','#ffefb5'],[path.at(-1),'B','#ff855d']]){
+  const [px,py]=scale(point(n)),x=Math.max(36,Math.min(1244,px)), y=Math.max(36,Math.min(1244,py))
+  ctx.fillStyle=color;ctx.strokeStyle='#123132';ctx.lineWidth=7;ctx.beginPath();ctx.arc(x,y,32,0,Math.PI*2);ctx.fill();ctx.stroke()
+  ctx.fillStyle='#142f30';ctx.font='bold 38px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(title,x,y)
+ }
+}
+function update(){
+ path=route(+a.value,+b.value)
+ el('distance').textContent=path.length===1?'Mesmo ponto':(path.length-1).toLocaleString('pt-BR')+' blocos a pé'
+ el('coords').textContent='X, Z   ·   A ('+coords(+a.value)+')   →   B ('+coords(+b.value)+')'
+ el('tip').textContent='Próximo toque define '+(active===a?'a partida':'a chegada')+' · Norte para cima'
+ el('zoom').textContent=zoom?'Ver telhados':'Ver piso'
+ draw()
+}
+function setRoute(from,to,close){a.value=from;b.value=to;active=a;zoom=close;update()}
+a.onchange=b.onchange=()=>update()
+el('switch').onclick=()=>setRoute(b.value,a.value,zoom)
+el('near').onclick=()=>setRoute(index(214,196),index(260,196),true)
+el('far').onclick=()=>setRoute(index(49,14),index(462,499),false)
+el('zoom').onclick=()=>{zoom=!zoom;update()}
+canvas.onclick=event=>{
+ const rect=canvas.getBoundingClientRect(),[u,v,w]=box
+ const x=u+(event.clientX-rect.left)*w/rect.width,z=v+(event.clientY-rect.top)*w/rect.height
+ let best=Infinity
+ for(const [n] of options){
+  const [a,b]=point(n),d=(a+.5-x)**2+(b+.5-z)**2
+  if(d<best){best=d;active.value=n}
+ }
+ active=active===a?b:a;update()
+}
+image.onload=draw;image.src='rotas-mapa.png'
+setRoute(index(13+192,13+192),index(462,499),false)
+</script></html>
