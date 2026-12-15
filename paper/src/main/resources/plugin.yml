@@ -1,0 +1,12 @@
+name: BigBangBuilder
+version: 1.0.0-rc1
+main: craft.bbb.PaperBridge
+api-version: '26.3'
+description: Local-only region scoped architecture adapter
+commands:
+  bbb:
+    permission: bigbangbuilder.select
+    usage: /bbb pos1 | pos2 | terreno salvar NOME
+permissions:
+  bigbangbuilder.select:
+    default: op
