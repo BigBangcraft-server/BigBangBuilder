@@ -24,7 +24,7 @@ Start from a drawing, a written brief or a surveyed plot. Your AI client interpr
 | ![Concept and early version](docs/images/reference-comparison.png) | ![Reception in Fabric](docs/images/center-desk.png) |
 | Original artwork on the left, version 0.2 on the right. | Actual Fabric capture after the layout revision. |
 
-> **Public edition** · Documentation, images and ready-to-use schematics. The engine and installer are not included in this repository.
+> **Open source · Apache 2.0** — [Build on Linux](docs/en/setup.md), [read the Center generator](showcase/generators/center.py) or [contribute](CONTRIBUTING.md).
 
 ## Choose your starting point
 

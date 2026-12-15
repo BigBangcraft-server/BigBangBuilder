@@ -24,7 +24,7 @@ Comece com uma imagem, uma descrição ou um terreno medido. O cliente de IA int
 | ![Conceito e versão inicial](docs/images/reference-comparison.png) | ![Recepção no Fabric](docs/images/center-desk.png) |
 | Arte original à esquerda e versão 0.2 à direita. | Captura real no Fabric após a revisão da planta. |
 
-> **Edição pública** · Documentação, imagens e schematics prontos para usar. O motor e o instalador ficam fora deste repositório.
+> **Código aberto · Apache 2.0** — [Compile no Linux](docs/pt-BR/setup.md), [leia o gerador do Centro](showcase/generators/center.py) ou [contribua](CONTRIBUTING.md).
 
 ## Por onde começar
 
