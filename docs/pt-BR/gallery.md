@@ -8,23 +8,23 @@ Os totais contam blocos diferentes de ar, incluindo fundações. As dimensões s
 
 [**Centro Pokémon**](#center)<br>
 39 × 38 × 37 · 9.791 blocos · 6 rotas<br>
-[Base](../../showcase/base/center.schem) · [Fabric](../../showcase/fabric/center.schem) · [Paper](../../showcase/paper/center.schem)
+[Base](../../showcase/base/center.schem) · [Fabric](../../showcase/fabric/center.schem) · [Paper](../../showcase/paper/center.schem) · [Gerador](../../showcase/generators/center.py)
 
 [**Castelo do fosso**](#castle)<br>
 65 × 55 × 65 · 28.920 blocos · 4 rotas<br>
-[Base](../../showcase/base/castle.schem) · [Fabric](../../showcase/fabric/castle.schem) · [Paper](../../showcase/paper/castle.schem)
+[Base](../../showcase/base/castle.schem) · [Fabric](../../showcase/fabric/castle.schem) · [Paper](../../showcase/paper/castle.schem) · [Gerador](../../showcase/generators/interiors.py)
 
 [**Vila japonesa**](#village)<br>
 65 × 55 × 65 · 23.412 blocos · 8 rotas<br>
-[Base](../../showcase/base/village.schem) · [Fabric](../../showcase/fabric/village.schem) · [Paper](../../showcase/paper/village.schem)
+[Base](../../showcase/base/village.schem) · [Fabric](../../showcase/fabric/village.schem) · [Paper](../../showcase/paper/village.schem) · [Gerador](../../showcase/generators/interiors.py)
 
 [**Mansão moderna**](#house)<br>
 65 × 55 × 65 · 21.208 blocos · 4 rotas<br>
-[Base](../../showcase/base/house.schem) · [Fabric](../../showcase/fabric/house.schem) · [Paper](../../showcase/paper/house.schem)
+[Base](../../showcase/base/house.schem) · [Fabric](../../showcase/fabric/house.schem) · [Paper](../../showcase/paper/house.schem) · [Gerador](../../showcase/generators/interiors.py)
 
 [**Chalés de montanha**](#ridge)<br>
 65 × 55 × 65 · 50.629 blocos · 9 rotas<br>
-[Base](../../showcase/base/ridge.schem) · [Fabric](../../showcase/fabric/ridge.schem) · [Paper](../../showcase/paper/ridge.schem)
+[Base](../../showcase/base/ridge.schem) · [Fabric](../../showcase/fabric/ridge.schem) · [Paper](../../showcase/paper/ridge.schem) · [Gerador](../../showcase/generators/interiors.py)
 
 [**Valdória r3**](city.md)<br>
 512 × 48 × 512 · 1.090.517 blocos · 309 rotas<br>

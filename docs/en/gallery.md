@@ -8,23 +8,23 @@ The figures count non-air blocks, including foundations. Dimensions are bounding
 
 [**Pokémon Center**](#center)<br>
 39 × 38 × 37 · 9,791 blocks · 6 routes<br>
-[Base](../../showcase/base/center.schem) · [Fabric](../../showcase/fabric/center.schem) · [Paper](../../showcase/paper/center.schem)
+[Base](../../showcase/base/center.schem) · [Fabric](../../showcase/fabric/center.schem) · [Paper](../../showcase/paper/center.schem) · [Generator](../../showcase/generators/center.py)
 
 [**Castle by the moat**](#castle)<br>
 65 × 55 × 65 · 28,920 blocks · 4 routes<br>
-[Base](../../showcase/base/castle.schem) · [Fabric](../../showcase/fabric/castle.schem) · [Paper](../../showcase/paper/castle.schem)
+[Base](../../showcase/base/castle.schem) · [Fabric](../../showcase/fabric/castle.schem) · [Paper](../../showcase/paper/castle.schem) · [Generator](../../showcase/generators/interiors.py)
 
 [**Japanese garden village**](#village)<br>
 65 × 55 × 65 · 23,412 blocks · 8 routes<br>
-[Base](../../showcase/base/village.schem) · [Fabric](../../showcase/fabric/village.schem) · [Paper](../../showcase/paper/village.schem)
+[Base](../../showcase/base/village.schem) · [Fabric](../../showcase/fabric/village.schem) · [Paper](../../showcase/paper/village.schem) · [Generator](../../showcase/generators/interiors.py)
 
 [**Modern pool house**](#house)<br>
 65 × 55 × 65 · 21,208 blocks · 4 routes<br>
-[Base](../../showcase/base/house.schem) · [Fabric](../../showcase/fabric/house.schem) · [Paper](../../showcase/paper/house.schem)
+[Base](../../showcase/base/house.schem) · [Fabric](../../showcase/fabric/house.schem) · [Paper](../../showcase/paper/house.schem) · [Generator](../../showcase/generators/interiors.py)
 
 [**Mountain chalets**](#ridge)<br>
 65 × 55 × 65 · 50,629 blocks · 9 routes<br>
-[Base](../../showcase/base/ridge.schem) · [Fabric](../../showcase/fabric/ridge.schem) · [Paper](../../showcase/paper/ridge.schem)
+[Base](../../showcase/base/ridge.schem) · [Fabric](../../showcase/fabric/ridge.schem) · [Paper](../../showcase/paper/ridge.schem) · [Generator](../../showcase/generators/interiors.py)
 
 [**Valdória r3**](city.md)<br>
 512 × 48 × 512 · 1,090,517 blocks · 309 routes<br>
