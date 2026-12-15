@@ -1,0 +1,48 @@
+name: Linux native core and MCP contracts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, system: Linux, machine: x86_64}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B out
+      - run: cmake --build out --config Release
+      - run: cmake --install out --config Release --prefix candidate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify runner and test an isolated source build
+        shell: bash
+        run: |
+          python -c "import platform; assert (platform.system(), platform.machine()) == ('${{ matrix.system }}', '${{ matrix.machine }}')"
+          python tools/native_contract.py candidate/build > candidate/core.json
+          python tools/install_contract.py candidate/build > candidate/installation.json
+          cat candidate/core.json candidate/installation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: candidate/
+          if-no-files-found: error
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: .venv/bin/pip install -r requirements.txt -c constraints.txt pytest
+      - run: make build/voxel build/view
+      - run: .venv/bin/python -m pytest -q tests/test_architect.py -k "unstable or crown_water"
+        env:
+          PYTHONPATH: .
+      - run: .venv/bin/python -m pytest -q tests/test_mcp_profile.py tests/test_continuation.py tests/test_candidate.py
+        env:
+          PYTHONPATH: .
