@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bigbangbuilder": {
+      "command": "/CAMINHO/BigBangBuilder/bigbangbuilder",
+      "args": [],
+      "env": {"BBB_CLIENT": "generic", "BBB_HOME": "/CAMINHO/BigBangBuilder/local/projects"}
+    }
+  }
+}
