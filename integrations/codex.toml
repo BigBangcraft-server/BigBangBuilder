@@ -1,0 +1,3 @@
+[mcp_servers.bigbangbuilder]
+command = "/CAMINHO/BigBangBuilder/bigbangbuilder"
+env = { BBB_CLIENT = "codex", BBB_HOME = "/CAMINHO/BigBangBuilder/local/projects" }
