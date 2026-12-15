@@ -1,7 +1,7 @@
 BigBangBuilder
 Copyright 2026 BigBangCraft contributors
 
-This repository contains documentation, project illustrations, screenshots
+This repository contains source code, documentation, project illustrations, screenshots
 and generated Minecraft build examples. The repository license covers original
 contributions to the extent the contributors can license them. Third-party
 names, trademarks, artwork and game assets remain with their owners.
@@ -15,7 +15,7 @@ This is an independent community project. It is not an official Minecraft
 or Pokémon product and is not endorsed by Mojang, Microsoft, Nintendo,
 Game Freak, Creatures or The Pokémon Company.
 
-Este repositório reúne documentação, ilustrações do projeto, capturas de
+Este repositório reúne código-fonte, documentação, ilustrações do projeto, capturas de
 testes e exemplos de construções. A licença se aplica às contribuições
 originais na medida dos direitos dos colaboradores. Marcas e ativos de
 terceiros permanecem com seus titulares.
@@ -26,3 +26,9 @@ direito e uma captura histórica. Imagens indicadas como Paper ou Fabric
 vieram dos mundos de teste locais. Cortes, mapa e prévias offline foram
 gerados pelo Builder. O projeto é independente e não possui vínculo oficial
 com os titulares das marcas citadas.
+
+BigBangBuilder source code / Código-fonte do BigBangBuilder
+Apache License 2.0 (see LICENSE / consulte LICENSE).
+
+The Gradle Wrapper is distributed by Gradle under the Apache License 2.0.
+O Gradle Wrapper é distribuído pelo Gradle sob a licença Apache 2.0.
