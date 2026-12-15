@@ -1,0 +1,2618 @@
+{
+  "project_open": {
+    "description": "Open or initialize a persistent project and report its current status.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "title": "project_openArguments",
+      "type": "object"
+    }
+  },
+  "project_status": {
+    "description": "Read a valid design summary and shared checks. Page through large designs with project_page.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "default": 0,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "title": "project_statusArguments",
+      "type": "object"
+    }
+  },
+  "reference_add": {
+    "description": "Copy a user-provided local reference image or Sponge v2 file. Returns asset SHA-256.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "path",
+        "label"
+      ],
+      "title": "reference_addArguments",
+      "type": "object"
+    }
+  },
+  "reference_view": {
+    "description": "Look at one saved reference without loading its original size into the conversation.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "asset"
+      ],
+      "title": "reference_viewArguments",
+      "type": "object"
+    }
+  },
+  "brief_set": {
+    "description": "Commit a design. Required origin, size in XYZ, and parts with unique id and kind. Parent 0 for new.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "design": {
+          "additionalProperties": true,
+          "title": "Design",
+          "type": "object"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "design",
+        "key"
+      ],
+      "title": "brief_setArguments",
+      "type": "object"
+    }
+  },
+  "city_plan": {
+    "description": "Place named lots and connecting paths supplied by Codex. Check footprints and slope.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "lots": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Lots",
+          "type": "array"
+        },
+        "roads": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Roads",
+          "type": "array"
+        },
+        "origin": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Origin",
+          "type": "array"
+        },
+        "size": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Size",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "routes": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Routes"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "lots",
+        "roads",
+        "origin",
+        "size",
+        "key"
+      ],
+      "title": "city_planArguments",
+      "type": "object"
+    }
+  },
+  "component_edit": {
+    "description": "Insert or partially update a procedural component by id. delete=true removes it.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "part": {
+          "additionalProperties": true,
+          "title": "Part",
+          "type": "object"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "part",
+        "key"
+      ],
+      "title": "component_editArguments",
+      "type": "object"
+    }
+  },
+  "block_patch": {
+    "description": "Overlay manual changes. Each row is [x,y,z,expected_state,new_state]; air removes.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "items": {},
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "rows",
+        "key"
+      ],
+      "title": "block_patchArguments",
+      "type": "object"
+    }
+  },
+  "revision_restore": {
+    "description": "Create a new revision from an old one. Does not change a live world.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "source": {
+          "title": "Source",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "source",
+        "key"
+      ],
+      "title": "revision_restoreArguments",
+      "type": "object"
+    }
+  },
+  "build_compile": {
+    "description": "Generate components, export and verify the actual schematic.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "build_compileArguments",
+      "type": "object"
+    }
+  },
+  "schem_readback": {
+    "description": "Check artifact integrity and report its actual bounds and palette size.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "schem_readbackArguments",
+      "type": "object"
+    }
+  },
+  "schem_export": {
+    "description": "Return path to a verified local schematic. This does not imply in-game approval.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "schem_exportArguments",
+      "type": "object"
+    }
+  },
+  "render_views": {
+    "description": "Render a schematic. Clip is inclusive [xmin,ymin,zmin,xmax,ymax,zmax]. Returns PNG plus id for inspect_pixel.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "az": {
+          "default": 34,
+          "title": "Az",
+          "type": "number"
+        },
+        "el": {
+          "default": 23,
+          "title": "El",
+          "type": "number"
+        },
+        "res": {
+          "default": 640,
+          "title": "Res",
+          "type": "integer"
+        },
+        "clip": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clip"
+        },
+        "mask": {
+          "default": false,
+          "title": "Mask",
+          "type": "boolean"
+        },
+        "level": {
+          "default": 2,
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Level",
+          "type": "integer"
+        },
+        "eye": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eye"
+        },
+        "fov": {
+          "default": 65,
+          "title": "Fov",
+          "type": "number"
+        },
+        "night": {
+          "default": false,
+          "title": "Night",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "render_viewsArguments",
+      "type": "object"
+    }
+  },
+  "section_view": {
+    "description": "Cut through an interior in block coordinates and look perpendicular to the cut.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "axis",
+        "level"
+      ],
+      "title": "section_viewArguments",
+      "type": "object"
+    }
+  },
+  "inspect_pixel": {
+    "description": "Pick the centre ray of a verified offline view. Optional crop [left,top,width,height]\n    in original pixels and display [width,height] map a scaled crop back to the source.\n    The nearest surface, including glass, owns the pick. Behind reports the next opaque hit.\n    ",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "view_id": {
+          "title": "View Id",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        },
+        "crop": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crop"
+        },
+        "display": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "view_id",
+        "x",
+        "y"
+      ],
+      "title": "inspect_pixelArguments",
+      "type": "object"
+    }
+  },
+  "check_geometry": {
+    "description": "Check clear zones and walking headroom offline. Real movement needs Studio.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "check_geometryArguments",
+      "type": "object"
+    }
+  },
+  "review_record": {
+    "description": "Record evidence-based decision; passed requires Studio. Three consecutive failures end this scope.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "improved": {
+          "title": "Improved",
+          "type": "boolean"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "scope",
+        "improved",
+        "passed",
+        "reason",
+        "key"
+      ],
+      "title": "review_recordArguments",
+      "type": "object"
+    }
+  },
+  "job_submit": {
+    "description": "Persist and launch a task. For validate provide anchor [x,y,z] and cam with optional relative at, yaw, pitch, time.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "action": {
+          "enum": [
+            "build",
+            "view",
+            "check",
+            "validate",
+            "lab",
+            "districts"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "action",
+        "args",
+        "key"
+      ],
+      "title": "job_submitArguments",
+      "type": "object"
+    }
+  },
+  "job_status": {
+    "description": "Read or resume a persistent task. Cancellation stops at task boundaries.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "operation": {
+          "default": "status",
+          "enum": [
+            "status",
+            "cancel",
+            "resume"
+          ],
+          "title": "Operation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "key"
+      ],
+      "title": "job_statusArguments",
+      "type": "object"
+    }
+  },
+  "studio_start": {
+    "description": "Start the dedicated isolated local client, or report its existing session.",
+    "schema": {
+      "properties": {},
+      "title": "studio_startArguments",
+      "type": "object"
+    }
+  },
+  "studio_capture": {
+    "description": "Capture the Minecraft client. Optional absolute camera position for Studio only.",
+    "schema": {
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "yaw": {
+          "default": 0,
+          "title": "Yaw",
+          "type": "number"
+        },
+        "pitch": {
+          "default": 0,
+          "title": "Pitch",
+          "type": "number"
+        },
+        "time_of_day": {
+          "default": 3200,
+          "title": "Time Of Day",
+          "type": "integer"
+        }
+      },
+      "title": "studio_captureArguments",
+      "type": "object"
+    }
+  },
+  "studio_walk": {
+    "description": "Test a route with normal player movement. First absolute foot coordinate is the starting pose.",
+    "schema": {
+      "properties": {
+        "points": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "title": "studio_walkArguments",
+      "type": "object"
+    }
+  },
+  "studio_stop": {
+    "description": "Close the dedicated BigBangBuilder Studio instance only.",
+    "schema": {
+      "properties": {},
+      "title": "studio_stopArguments",
+      "type": "object"
+    }
+  },
+  "world_capabilities": {
+    "description": "Show connection type and supported operations for an enrolled external world.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "world_capabilitiesArguments",
+      "type": "object"
+    }
+  },
+  "world_snapshot": {
+    "description": "Inspect a bounded list of world positions. Observer mode is read only.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "positions": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Positions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "destination",
+        "positions"
+      ],
+      "title": "world_snapshotArguments",
+      "type": "object"
+    }
+  },
+  "world_preview": {
+    "description": "Plan publication of a reviewed revision. Provide prior receipt key for updates.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "anchor": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Anchor",
+          "type": "array"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "destination",
+        "anchor"
+      ],
+      "title": "world_previewArguments",
+      "type": "object"
+    }
+  },
+  "world_apply": {
+    "description": "Apply exact approved preview only on explicit authorization. Includes previously previewed reversals.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "preview": {
+          "title": "Preview",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "preview"
+      ],
+      "title": "world_applyArguments",
+      "type": "object"
+    }
+  },
+  "world_revert": {
+    "description": "Preview a partial undo preserving others' later changes. Use world_apply separately.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "receipt": {
+          "title": "Receipt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "receipt"
+      ],
+      "title": "world_revertArguments",
+      "type": "object"
+    }
+  },
+  "inspection_plan": {
+    "description": "List all lots, rooms, parts and routes in this revision, including unanswered checks.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "inspection_planArguments",
+      "type": "object"
+    }
+  },
+  "inspection_record": {
+    "description": "Attach observed findings to specific items. Routes require recorded Studio movement.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "blocked",
+            "pending"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Views",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "items",
+        "status",
+        "reason",
+        "views"
+      ],
+      "title": "inspection_recordArguments",
+      "type": "object"
+    }
+  },
+  "studio_worldedit_test": {
+    "description": "Paste only in the local Studio with WorldEdit and compare states of filled blocks.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "anchor": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Anchor",
+          "type": "array"
+        },
+        "angle": {
+          "default": 0,
+          "title": "Angle",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "anchor"
+      ],
+      "title": "studio_worldedit_testArguments",
+      "type": "object"
+    }
+  },
+  "studio_result": {
+    "description": "Inspect the latest Studio overview or the actual endpoint of a route. Includes trace path.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "studio_resultArguments",
+      "type": "object"
+    }
+  },
+  "world_observe": {
+    "description": "Request a screenshot from an enrolled, read-only Fabric observer.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "world_observeArguments",
+      "type": "object"
+    }
+  },
+  "worldedit_package": {
+    "description": "Export assembled schematic and surviving pieces separately with placement metadata.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "worldedit_packageArguments",
+      "type": "object"
+    }
+  },
+  "revision_compare": {
+    "description": "Count changed blocks by named component and give sample coordinates and exact diff path.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "before": {
+          "title": "Before",
+          "type": "integer"
+        },
+        "after": {
+          "title": "After",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "before",
+        "after"
+      ],
+      "title": "revision_compareArguments",
+      "type": "object"
+    }
+  },
+  "component_view": {
+    "description": "Look closely at one component plus immediate surroundings for inspection.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "margin": {
+          "default": 1,
+          "title": "Margin",
+          "type": "integer"
+        },
+        "az": {
+          "default": 34,
+          "title": "Az",
+          "type": "number"
+        },
+        "el": {
+          "default": 25,
+          "title": "El",
+          "type": "number"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "component"
+      ],
+      "title": "component_viewArguments",
+      "type": "object"
+    }
+  },
+  "builder_capabilities": {
+    "description": "Find the available workflows. Images are optional.",
+    "schema": {
+      "properties": {},
+      "title": "builder_capabilitiesArguments",
+      "type": "object"
+    }
+  },
+  "project_page": {
+    "description": "Browse the shared design. Use geometry with a component id for block rows.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "group": {
+          "enum": [
+            "components",
+            "geometry",
+            "routes",
+            "lots",
+            "rooms",
+            "clear"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 64,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "group"
+      ],
+      "title": "project_pageArguments",
+      "type": "object"
+    }
+  },
+  "spatial_section": {
+    "description": "Text plan or elevation. Look along increasing axis. Inclusive local xyz corners.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "low": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Low",
+          "type": "array"
+        },
+        "high": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "High",
+          "type": "array"
+        },
+        "axis": {
+          "default": "y",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 64,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "low",
+        "high"
+      ],
+      "title": "spatial_sectionArguments",
+      "type": "object"
+    }
+  },
+  "spatial_conflicts": {
+    "description": "Locate blocked clearance volumes by position, component and obstructed routes.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 64,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "spatial_conflictsArguments",
+      "type": "object"
+    }
+  },
+  "terrain_inspect": {
+    "description": "Height and surface block in each loaded column of an authorized world box.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "low": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Low",
+          "type": "array"
+        },
+        "high": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "High",
+          "type": "array"
+        }
+      },
+      "required": [
+        "destination",
+        "low",
+        "high"
+      ],
+      "title": "terrain_inspectArguments",
+      "type": "object"
+    }
+  },
+  "block_registry": {
+    "description": "Search the exact block catalog and local permission list.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "search": {
+          "default": "",
+          "title": "Search",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 64,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "block_registryArguments",
+      "type": "object"
+    }
+  },
+  "palette_resolve": {
+    "description": "Compile and read back a destination variant. Missing materials block that variant.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "destination"
+      ],
+      "title": "palette_resolveArguments",
+      "type": "object"
+    }
+  },
+  "variant_changes": {
+    "description": "List every substituted or unresolved position and reason for a variant.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "variant": {
+          "title": "Variant",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 64,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "variant"
+      ],
+      "title": "variant_changesArguments",
+      "type": "object"
+    }
+  },
+  "lab_validate": {
+    "description": "Apply only in a paired test Studio. For long tests prefer job_submit action lab. Verify after restart using same trial.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "anchor": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Anchor",
+          "type": "array"
+        },
+        "trial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trial"
+        },
+        "verify": {
+          "default": false,
+          "title": "Verify",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "destination",
+        "anchor"
+      ],
+      "title": "lab_validateArguments",
+      "type": "object"
+    }
+  },
+  "lab_walk": {
+    "description": "Walk ordered foot positions in a paired private Studio. Never moves a public player.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "destination",
+        "points"
+      ],
+      "title": "lab_walkArguments",
+      "type": "object"
+    }
+  },
+  "lab_capture": {
+    "description": "Capture the paired private client at a chosen camera pose.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "yaw": {
+          "default": 0,
+          "title": "Yaw",
+          "type": "number"
+        },
+        "pitch": {
+          "default": 0,
+          "title": "Pitch",
+          "type": "number"
+        }
+      },
+      "required": [
+        "destination"
+      ],
+      "title": "lab_captureArguments",
+      "type": "object"
+    }
+  },
+  "lab_result": {
+    "description": "Read a textual test result, or a route with the recorded positions.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "trial": {
+          "title": "Trial",
+          "type": "string"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "trial"
+      ],
+      "title": "lab_resultArguments",
+      "type": "object"
+    }
+  },
+  "project_resume": {
+    "description": "Return the head, review winner, blocked areas and next suggested action. Jobs are private to this client.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "title": "project_resumeArguments",
+      "type": "object"
+    }
+  },
+  "reference_region": {
+    "description": "Inspect an authorized reference at [left,top,right,bottom]. Pixel limits are exclusive.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "box": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Box",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project",
+        "asset",
+        "box"
+      ],
+      "title": "reference_regionArguments",
+      "type": "object"
+    }
+  },
+  "reference_annotate": {
+    "description": "Version the connected client's observations, assumptions and fixed design choices.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "observed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed",
+          "type": "array"
+        },
+        "inferred": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inferred",
+          "type": "array"
+        },
+        "constraints": {
+          "additionalProperties": true,
+          "title": "Constraints",
+          "type": "object"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "key",
+        "asset",
+        "observed",
+        "inferred",
+        "constraints"
+      ],
+      "title": "reference_annotateArguments",
+      "type": "object"
+    }
+  },
+  "script_register": {
+    "description": "Run SDK Python in isolation. scene, params, rng, math are prebound. Returns a candidate without committing it.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "params": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Params"
+        },
+        "seed": {
+          "default": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "source"
+      ],
+      "title": "script_registerArguments",
+      "type": "object"
+    }
+  },
+  "proposal_generate": {
+    "description": "Compare up to ten candidates off-branch. Retain stable identifiers, shapes and warnings.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "seed": {
+          "default": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "source",
+        "options"
+      ],
+      "title": "proposal_generateArguments",
+      "type": "object"
+    }
+  },
+  "design_validate": {
+    "description": "Validate the candidate's geometry and connectivity without publishing a revision.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "proposal": {
+          "title": "Proposal",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "proposal"
+      ],
+      "title": "design_validateArguments",
+      "type": "object"
+    }
+  },
+  "proposal_select": {
+    "description": "Promote one candidate and reconcile the parent's manual corrections.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "proposal": {
+          "title": "Proposal",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "proposal",
+        "key"
+      ],
+      "title": "proposal_selectArguments",
+      "type": "object"
+    }
+  },
+  "parameter_edit": {
+    "description": "Regenerate the linked script with changed parameters. Reject unresolved manual edits.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "changes": {
+          "additionalProperties": true,
+          "title": "Changes",
+          "type": "object"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "changes",
+        "key"
+      ],
+      "title": "parameter_editArguments",
+      "type": "object"
+    }
+  },
+  "selection_get": {
+    "description": "Read an operator/name selection registered with /bbb terreno salvar.",
+    "schema": {
+      "properties": {
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "selection": {
+          "title": "Selection",
+          "type": "string"
+        }
+      },
+      "required": [
+        "destination",
+        "selection"
+      ],
+      "title": "selection_getArguments",
+      "type": "object"
+    }
+  },
+  "terrain_capture": {
+    "description": "Capture and double-check authorized columns. Inclusive XYZ corners, up to 1,048,576 cells.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "low": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Low",
+          "type": "array"
+        },
+        "high": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "High",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project",
+        "destination",
+        "low",
+        "high"
+      ],
+      "title": "terrain_captureArguments",
+      "type": "object"
+    }
+  },
+  "terrain_page": {
+    "description": "Read slopes, soil, canopy, fluids, support and cavities. Unknown is not air.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 64,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "snapshot"
+      ],
+      "title": "terrain_pageArguments",
+      "type": "object"
+    }
+  },
+  "site_compare": {
+    "description": "Rank [x,z,rotation] candidates with cut/fill, support, vegetation and protected rectangles.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "footprint": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Footprint",
+          "type": "array"
+        },
+        "positions": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "limits": {
+          "additionalProperties": true,
+          "title": "Limits",
+          "type": "object"
+        }
+      },
+      "required": [
+        "project",
+        "snapshot",
+        "footprint",
+        "positions",
+        "limits"
+      ],
+      "title": "site_compareArguments",
+      "type": "object"
+    }
+  },
+  "site_adapt": {
+    "description": "Fit the selected design to the capture. Defaults prohibit cutting and filling.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "anchor": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Anchor",
+          "type": "array"
+        },
+        "limits": {
+          "additionalProperties": true,
+          "title": "Limits",
+          "type": "object"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "key",
+        "snapshot",
+        "anchor",
+        "limits"
+      ],
+      "title": "site_adaptArguments",
+      "type": "object"
+    }
+  },
+  "package_export": {
+    "description": "Export base schematics, component maps, offsets and intervention masks.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "edge": {
+          "default": 64,
+          "title": "Edge",
+          "type": "integer"
+        },
+        "vertical": {
+          "default": 96,
+          "title": "Vertical",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "package_exportArguments",
+      "type": "object"
+    }
+  },
+  "district_plan": {
+    "description": "Create a city manifest. Use job_submit(action='districts') or compile single regions.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "side": {
+          "default": 512,
+          "title": "Side",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "key"
+      ],
+      "title": "district_planArguments",
+      "type": "object"
+    }
+  },
+  "region_compile": {
+    "description": "Build or retrieve a 64x64 region as its own editable project.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "i": {
+          "title": "I",
+          "type": "integer"
+        },
+        "j": {
+          "title": "J",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "i",
+        "j"
+      ],
+      "title": "region_compileArguments",
+      "type": "object"
+    }
+  },
+  "region_update": {
+    "description": "Pin an edited child project into a new city revision. Recompile districts to export.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "i": {
+          "title": "I",
+          "type": "integer"
+        },
+        "j": {
+          "title": "J",
+          "type": "integer"
+        },
+        "child_revision": {
+          "title": "Child Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "parent",
+        "key",
+        "i",
+        "j",
+        "child_revision"
+      ],
+      "title": "region_updateArguments",
+      "type": "object"
+    }
+  },
+  "district_page": {
+    "description": "Page over the master plan without loading any voxel data.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "limit": {
+          "default": 32,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "district_pageArguments",
+      "type": "object"
+    }
+  },
+  "district_export": {
+    "description": "Export an offline target ZIP after resolving each tile against one catalog. No server writes.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "destination"
+      ],
+      "title": "district_exportArguments",
+      "type": "object"
+    }
+  },
+  "district_map": {
+    "description": "Orthographic material map of compiled city tiles.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "district_mapArguments",
+      "type": "object"
+    }
+  },
+  "render_compare": {
+    "description": "Render two revisions with matching camera angles and retain independent pick maps.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "before": {
+          "title": "Before",
+          "type": "integer"
+        },
+        "after": {
+          "title": "After",
+          "type": "integer"
+        },
+        "az": {
+          "default": 30,
+          "title": "Az",
+          "type": "number"
+        },
+        "el": {
+          "default": 16,
+          "title": "El",
+          "type": "number"
+        }
+      },
+      "required": [
+        "project",
+        "before",
+        "after"
+      ],
+      "title": "render_compareArguments",
+      "type": "object"
+    }
+  },
+  "quality_report": {
+    "description": "Separate technical tests, inspection coverage, AI opinions and human ratings.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "quality_reportArguments",
+      "type": "object"
+    }
+  },
+  "aesthetic_review": {
+    "description": "Record a model estimate only. Operator ratings cannot be assigned by this tool.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": true,
+          "title": "Scores",
+          "type": "object"
+        },
+        "views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Views",
+          "type": "array"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "scores",
+        "views",
+        "notes"
+      ],
+      "title": "aesthetic_reviewArguments",
+      "type": "object"
+    }
+  },
+  "deployment_status": {
+    "description": "Return confirmed batches, publication and outstanding conflicts for a preview.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "preview": {
+          "title": "Preview",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "preview"
+      ],
+      "title": "deployment_statusArguments",
+      "type": "object"
+    }
+  },
+  "library_measure": {
+    "description": "Read proportions and dominant materials from an authorized imported schematic.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "asset"
+      ],
+      "title": "library_measureArguments",
+      "type": "object"
+    }
+  },
+  "library_save": {
+    "description": "Catalogue a user-approved original technique locally, with provenance. Does not publish.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "author": {
+          "title": "Author",
+          "type": "string"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "name",
+        "author",
+        "license",
+        "origin",
+        "notes"
+      ],
+      "title": "library_saveArguments",
+      "type": "object"
+    }
+  },
+  "library_page": {
+    "description": "Browse stored local script provenance without running the generators.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "title": "library_pageArguments",
+      "type": "object"
+    }
+  },
+  "library_candidate": {
+    "description": "Reuse a chosen generator as an isolated candidate. Does not copy manual overlays.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "entry": {
+          "title": "Entry",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "project",
+        "entry",
+        "params"
+      ],
+      "title": "library_candidateArguments",
+      "type": "object"
+    }
+  },
+  "region_reconcile": {
+    "description": "Re-evaluate one child lot against its last receipt, preserving conflicting changes.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        },
+        "anchor": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Anchor",
+          "type": "array"
+        },
+        "baseline": {
+          "title": "Baseline",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "revision",
+        "destination",
+        "anchor",
+        "baseline"
+      ],
+      "title": "region_reconcileArguments",
+      "type": "object"
+    }
+  },
+  "coverage_page": {
+    "description": "Page through actual inspection coverage for an individual building.",
+    "schema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        }
+      },
+      "required": [
+        "project",
+        "revision"
+      ],
+      "title": "coverage_pageArguments",
+      "type": "object"
+    }
+  }
+}

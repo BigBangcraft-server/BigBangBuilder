@@ -1,0 +1,1415 @@
+{
+  "data_version": 5023,
+  "revision": 3,
+  "side": 512,
+  "tiles": [
+    {
+      "tile": [
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "district": "harbor",
+      "blocks": 14855,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "993f58fb42ff4e8cffc3b72cffb06144e08a15f0c9fe2000634a47082e19221f",
+      "file": "valdoria_0_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        0
+      ],
+      "translation": [
+        64,
+        0,
+        0
+      ],
+      "district": "harbor",
+      "blocks": 15786,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "9d2fe0f2c5306339dc95300b43b40a52f33bb342417439affae49ebf97686b39",
+      "file": "valdoria_1_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        0
+      ],
+      "translation": [
+        128,
+        0,
+        0
+      ],
+      "district": "market",
+      "blocks": 17604,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "744159e70c381a5aa54d4b0dfbe9baf2c6ea7c1b6c8980f3983b6464e3b1d1bf",
+      "file": "valdoria_2_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        0
+      ],
+      "translation": [
+        192,
+        0,
+        0
+      ],
+      "district": "market",
+      "blocks": 17458,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "fc04bc1b8b96d2305c6046daec9c79b857c2bc5edc83ccef04bc12f752dec6c8",
+      "file": "valdoria_3_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        0
+      ],
+      "translation": [
+        256,
+        0,
+        0
+      ],
+      "district": "grove",
+      "blocks": 17301,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "21eb84b480f5046bdae3e185edf8bcd4e304a47949760812bb405149d1fe5257",
+      "file": "valdoria_4_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        0
+      ],
+      "translation": [
+        320,
+        0,
+        0
+      ],
+      "district": "grove",
+      "blocks": 18422,
+      "rooms": 2,
+      "routes": 5,
+      "hash": "eff12415977eaa3889699d7ef85619a050c10d74e159b9ed8b17abf0c28f4155",
+      "file": "valdoria_5_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        0
+      ],
+      "translation": [
+        384,
+        0,
+        0
+      ],
+      "district": "heights",
+      "blocks": 15968,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "6ca20ac64a9e8748d49b07c363946950f3a1311bec8746b03831c5d053a52e0d",
+      "file": "valdoria_6_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        0
+      ],
+      "translation": [
+        448,
+        0,
+        0
+      ],
+      "district": "heights",
+      "blocks": 19503,
+      "rooms": 1,
+      "routes": 3,
+      "hash": "1686be4a089b8e6fc8d78958bd28cfcc04642f5ca1698f9e87f857fd0b18ae2d",
+      "file": "valdoria_7_0.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        64
+      ],
+      "district": "harbor",
+      "blocks": 17090,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "0fbcd4fd3e0ff56c231d17731d518f94dc24ace19ada66efcd9498fe7fbd79b7",
+      "file": "valdoria_0_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        1
+      ],
+      "translation": [
+        64,
+        0,
+        64
+      ],
+      "district": "harbor",
+      "blocks": 16497,
+      "rooms": 3,
+      "routes": 6,
+      "hash": "06d0b07f5b7e790fa9eb2f12db1660b88f0a77cce631f8c23566eb60ed999e92",
+      "file": "valdoria_1_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        1
+      ],
+      "translation": [
+        128,
+        0,
+        64
+      ],
+      "district": "market",
+      "blocks": 16237,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "75a4677db5e3dee6e072432ffdcaee3f41aae7d1d50033602aec581e95a25d6c",
+      "file": "valdoria_2_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        1
+      ],
+      "translation": [
+        192,
+        0,
+        64
+      ],
+      "district": "market",
+      "blocks": 16682,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "3fe81357e93d864c6a61a67e4e5c426ae6ac8627c5c0ab8b445be1726c2be37e",
+      "file": "valdoria_3_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        1
+      ],
+      "translation": [
+        256,
+        0,
+        64
+      ],
+      "district": "grove",
+      "blocks": 17920,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "50da93ea9dc80c7c72ef0382d306960f56b6259ac95516ade346e6b35e35eca9",
+      "file": "valdoria_4_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        1
+      ],
+      "translation": [
+        320,
+        0,
+        64
+      ],
+      "district": "grove",
+      "blocks": 17388,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "d929bfd82050f4c9581cd44ab2cf3af85c57b5deee010050899e3e5dc5662f1c",
+      "file": "valdoria_5_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        1
+      ],
+      "translation": [
+        384,
+        0,
+        64
+      ],
+      "district": "heights",
+      "blocks": 15361,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "fcf87ec8a782749fb345ad9fe226ca2503f296c9d4e5f1d278bb4797075ad907",
+      "file": "valdoria_6_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        1
+      ],
+      "translation": [
+        448,
+        0,
+        64
+      ],
+      "district": "heights",
+      "blocks": 18746,
+      "rooms": 1,
+      "routes": 3,
+      "hash": "6d93464c2eba87027985d0a5537e4ff3f3170550343ff0ef431a3409bef36bf5",
+      "file": "valdoria_7_1.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        2
+      ],
+      "translation": [
+        0,
+        0,
+        128
+      ],
+      "district": "heights",
+      "blocks": 14449,
+      "rooms": 1,
+      "routes": 3,
+      "hash": "7436f351e152935c5746b8ba6be45a605743e64d411e48bbacc24f96b42ed83d",
+      "file": "valdoria_0_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        2
+      ],
+      "translation": [
+        64,
+        0,
+        128
+      ],
+      "district": "heights",
+      "blocks": 15927,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "c0ab2a5a4ec700acf3cba93bb4fb66df3455e0ee3de4fb6f29f45d15c87031f1",
+      "file": "valdoria_1_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        2
+      ],
+      "translation": [
+        128,
+        0,
+        128
+      ],
+      "district": "harbor",
+      "blocks": 16586,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "d22be9af105b6d73b49eb0ba89aa06d64a64d09a63a46275ba70d913aa57bd17",
+      "file": "valdoria_2_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        2
+      ],
+      "translation": [
+        192,
+        0,
+        128
+      ],
+      "district": "harbor",
+      "blocks": 16065,
+      "rooms": 2,
+      "routes": 5,
+      "hash": "fd62943b008e7338924dbb21c8afd79704a675de2d6cc3178036a8fa8a9f3a05",
+      "file": "valdoria_3_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        2
+      ],
+      "translation": [
+        256,
+        0,
+        128
+      ],
+      "district": "market",
+      "blocks": 15582,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "1cff0a873834f9cea456b051c92d9ce3cb5997d60669374ada1579b28a8ce1cf",
+      "file": "valdoria_4_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        2
+      ],
+      "translation": [
+        320,
+        0,
+        128
+      ],
+      "district": "market",
+      "blocks": 17725,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "224e84626cd63e7b8112afdcb3b517ca9223d125f96d42864744c2ab5eb5cde3",
+      "file": "valdoria_5_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        2
+      ],
+      "translation": [
+        384,
+        0,
+        128
+      ],
+      "district": "grove",
+      "blocks": 17953,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "49d98f87733a003902eba774d78a88c100a3a052bbf6ac8b920ae84320b26087",
+      "file": "valdoria_6_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        2
+      ],
+      "translation": [
+        448,
+        0,
+        128
+      ],
+      "district": "grove",
+      "blocks": 20744,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "b9cdf54abc1637740479462e27c80f980375cf2293c3777eb2f186e48cef8991",
+      "file": "valdoria_7_2.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        3
+      ],
+      "translation": [
+        0,
+        0,
+        192
+      ],
+      "district": "heights",
+      "blocks": 17287,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "5b9ec5284024a847040d8b53d04906d3bc4a316cfc2cf8f5695a9e6ff3a13ae3",
+      "file": "valdoria_0_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        3
+      ],
+      "translation": [
+        64,
+        0,
+        192
+      ],
+      "district": "heights",
+      "blocks": 16713,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "0d8a48fa06d079c69eb07bd456a0fcc0aac5c4bd02a3e25b5ad2e02589f43547",
+      "file": "valdoria_1_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        3
+      ],
+      "translation": [
+        128,
+        0,
+        192
+      ],
+      "district": "harbor",
+      "blocks": 15414,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "e5aa40e779e245fbbafbf7ef3afb4b3b42eb799ca9202370d3dfe80131cea92c",
+      "file": "valdoria_2_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        3
+      ],
+      "translation": [
+        192,
+        0,
+        192
+      ],
+      "district": "harbor",
+      "blocks": 17538,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "a9deb0cd9b784a0b56cfef85f5ff989d05b0f82b30c0c2594095d600459647b3",
+      "file": "valdoria_3_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        3
+      ],
+      "translation": [
+        256,
+        0,
+        192
+      ],
+      "district": "market",
+      "blocks": 17240,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "e5f4e685ac85ba530d237593e6ae1a0b843c2bf919674e2b445ef85e8199a375",
+      "file": "valdoria_4_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        3
+      ],
+      "translation": [
+        320,
+        0,
+        192
+      ],
+      "district": "market",
+      "blocks": 16116,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "b04daf366007d12134465bae68332e9dc1ce8aac88a2a202fe19773a32cffee5",
+      "file": "valdoria_5_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        3
+      ],
+      "translation": [
+        384,
+        0,
+        192
+      ],
+      "district": "grove",
+      "blocks": 17482,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "4771acf7f909d58a6f4f82d0b479dda76e88009e37424e344edabea375e8f876",
+      "file": "valdoria_6_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        3
+      ],
+      "translation": [
+        448,
+        0,
+        192
+      ],
+      "district": "grove",
+      "blocks": 19912,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "c4a1d3385aee854ad61ea84f2d4771c3e3b1baf3876b758e3096e032d628ada0",
+      "file": "valdoria_7_3.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        4
+      ],
+      "translation": [
+        0,
+        0,
+        256
+      ],
+      "district": "grove",
+      "blocks": 16908,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "6ed325bdd953ea3b258c06cfda2ec41dc12d46edd72b37826271bcb628594f0a",
+      "file": "valdoria_0_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        4
+      ],
+      "translation": [
+        64,
+        0,
+        256
+      ],
+      "district": "grove",
+      "blocks": 18207,
+      "rooms": 2,
+      "routes": 5,
+      "hash": "a98c5779c579426237bca424fb15cf179805e1cb5f645dae845741887e7ff7f3",
+      "file": "valdoria_1_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        4
+      ],
+      "translation": [
+        128,
+        0,
+        256
+      ],
+      "district": "heights",
+      "blocks": 16188,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "70f135eaf88763c57b539a14c77aa6bb9bbd4529d2c90f1fb79a5df8b4910913",
+      "file": "valdoria_2_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        4
+      ],
+      "translation": [
+        192,
+        0,
+        256
+      ],
+      "district": "heights",
+      "blocks": 15557,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "f2f14038ef4887bea4048999375b696889e5192e3d9cfc34f2bcadb95b932463",
+      "file": "valdoria_3_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        4
+      ],
+      "translation": [
+        256,
+        0,
+        256
+      ],
+      "district": "harbor",
+      "blocks": 15782,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "464e758fd1d07c1dfa5e35cfb534da6bbe34aa01f401aa4e9c91f78e99da7084",
+      "file": "valdoria_4_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        4
+      ],
+      "translation": [
+        320,
+        0,
+        256
+      ],
+      "district": "harbor",
+      "blocks": 15990,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "c93612417e3031517fd641d3848c20874bd3eea513778dd20f91ec28d2bd6781",
+      "file": "valdoria_5_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        4
+      ],
+      "translation": [
+        384,
+        0,
+        256
+      ],
+      "district": "market",
+      "blocks": 16651,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "4f44be76cdfa25dc221d376e75cd04aa518f03741c67448d83c2b3ba01b8b774",
+      "file": "valdoria_6_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        4
+      ],
+      "translation": [
+        448,
+        0,
+        256
+      ],
+      "district": "market",
+      "blocks": 18800,
+      "rooms": 1,
+      "routes": 3,
+      "hash": "6d85f32ba2946430cb30de9c0b591b3b0429593c770eee896caae91d6cc79565",
+      "file": "valdoria_7_4.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        5
+      ],
+      "translation": [
+        0,
+        0,
+        320
+      ],
+      "district": "grove",
+      "blocks": 17874,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "2a11b62b09ad971ef5ae94f967557cedde2246e7699b9725b30b180ef447a6c8",
+      "file": "valdoria_0_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        5
+      ],
+      "translation": [
+        64,
+        0,
+        320
+      ],
+      "district": "grove",
+      "blocks": 17735,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "7db7755e24c787758a657821d2921c7fe2f12136d16776b6677afa7924ced65c",
+      "file": "valdoria_1_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        5
+      ],
+      "translation": [
+        128,
+        0,
+        320
+      ],
+      "district": "heights",
+      "blocks": 15270,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "4687229acbfb91c2dffd3d5e0254efdc2df4e1cf8d207769f2f2e14f16642a2b",
+      "file": "valdoria_2_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        5
+      ],
+      "translation": [
+        192,
+        0,
+        320
+      ],
+      "district": "heights",
+      "blocks": 17331,
+      "rooms": 3,
+      "routes": 6,
+      "hash": "7a6ee05e28d5bec489a063571c02ebe04a50bf211755432b37215856aea2ee2f",
+      "file": "valdoria_3_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        5
+      ],
+      "translation": [
+        256,
+        0,
+        320
+      ],
+      "district": "harbor",
+      "blocks": 16049,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "6ad95d59d76650d4c8a057e3a6303ca1cc97c5d71b9b9eaf80216b602d379fb7",
+      "file": "valdoria_4_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        5
+      ],
+      "translation": [
+        320,
+        0,
+        320
+      ],
+      "district": "harbor",
+      "blocks": 14993,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "1eb37f412c80931845a52847463f5b577fbe3d0e7ef98446ebfeff65b8468e96",
+      "file": "valdoria_5_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        5
+      ],
+      "translation": [
+        384,
+        0,
+        320
+      ],
+      "district": "market",
+      "blocks": 17034,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "21175629a40d1371ff9d2a10283c8d2aa317240f3c55d279e9eb7cae6a1c2a94",
+      "file": "valdoria_6_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        5
+      ],
+      "translation": [
+        448,
+        0,
+        320
+      ],
+      "district": "market",
+      "blocks": 20128,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "75f66e678dbb8d2446afa24c2587bb5d22520a5ba91b4a21ef1d64bd83a88f4e",
+      "file": "valdoria_7_5.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        6
+      ],
+      "translation": [
+        0,
+        0,
+        384
+      ],
+      "district": "market",
+      "blocks": 14314,
+      "rooms": 1,
+      "routes": 3,
+      "hash": "92fe69082e862e9a3970f607ee7d72ad80fde47d7b2a22f6bdf28cd8230936cd",
+      "file": "valdoria_0_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        6
+      ],
+      "translation": [
+        64,
+        0,
+        384
+      ],
+      "district": "market",
+      "blocks": 17022,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "230611246ea8f9477788362c989985c0e1cad6c7e6264d60eb0d27a216fc1642",
+      "file": "valdoria_1_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        6
+      ],
+      "translation": [
+        128,
+        0,
+        384
+      ],
+      "district": "grove",
+      "blocks": 17839,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "738c7e60c7eecdb880c25593d11dc95826c8be50b5ae8a02e86ea33ac7a3c95e",
+      "file": "valdoria_2_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        6
+      ],
+      "translation": [
+        192,
+        0,
+        384
+      ],
+      "district": "grove",
+      "blocks": 17867,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "766066c582636f52a5fca351a74c6b6c51c29900c0d3f22d630509ce24295efd",
+      "file": "valdoria_3_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        6
+      ],
+      "translation": [
+        256,
+        0,
+        384
+      ],
+      "district": "heights",
+      "blocks": 16544,
+      "rooms": 2,
+      "routes": 5,
+      "hash": "4e4f4c9f127b18607458e93d4e4811043314bd51212c7b313b5418e08ddb44ee",
+      "file": "valdoria_4_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        6
+      ],
+      "translation": [
+        320,
+        0,
+        384
+      ],
+      "district": "heights",
+      "blocks": 16902,
+      "rooms": 3,
+      "routes": 6,
+      "hash": "d6dc41d2e9c3f70265f1a0a4862c20983b9b63ca712cd76990faf71145ab4b55",
+      "file": "valdoria_5_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        6
+      ],
+      "translation": [
+        384,
+        0,
+        384
+      ],
+      "district": "harbor",
+      "blocks": 16606,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "81a04b646c700a0075c942ced016cc874a4f0e81ebdd639acc9578dbcb0578e0",
+      "file": "valdoria_6_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        6
+      ],
+      "translation": [
+        448,
+        0,
+        384
+      ],
+      "district": "harbor",
+      "blocks": 18987,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "4b93824d808da3bf76ab5041d9b9778e19ba0161e17d4ffacc5c7c3131a40db2",
+      "file": "valdoria_7_6.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        0,
+        7
+      ],
+      "translation": [
+        0,
+        0,
+        448
+      ],
+      "district": "market",
+      "blocks": 16901,
+      "rooms": 1,
+      "routes": 4,
+      "hash": "0fb195610c99597c68e20118283c79268ec1c93026d5b4c587487b93b6528dc8",
+      "file": "valdoria_0_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        1,
+        7
+      ],
+      "translation": [
+        64,
+        0,
+        448
+      ],
+      "district": "market",
+      "blocks": 17390,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "aa2d797ae394b9f32614feb6b6320012db9af5b471a330440b2e0868e11cb264",
+      "file": "valdoria_1_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        2,
+        7
+      ],
+      "translation": [
+        128,
+        0,
+        448
+      ],
+      "district": "grove",
+      "blocks": 18003,
+      "rooms": 4,
+      "routes": 6,
+      "hash": "e5304f55439e276ad5bfb22c112c6d7ef692875c9a0227505b960102989a55f2",
+      "file": "valdoria_2_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        3,
+        7
+      ],
+      "translation": [
+        192,
+        0,
+        448
+      ],
+      "district": "grove",
+      "blocks": 17466,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "20b0efa62960718069217ebd074d99c0e4125378ce3185b760d5c0b8181d45a5",
+      "file": "valdoria_3_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        4,
+        7
+      ],
+      "translation": [
+        256,
+        0,
+        448
+      ],
+      "district": "heights",
+      "blocks": 17066,
+      "rooms": 3,
+      "routes": 5,
+      "hash": "c483db7cd561af8e6c67cf1711867ae5bd3d4e0292efd23a4811cfa1759e907e",
+      "file": "valdoria_4_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        5,
+        7
+      ],
+      "translation": [
+        320,
+        0,
+        448
+      ],
+      "district": "heights",
+      "blocks": 15286,
+      "rooms": 2,
+      "routes": 4,
+      "hash": "e829f0992883904f7c0d2f0da73c70faba2e5a7567c1966ec942b7da3871b8c2",
+      "file": "valdoria_5_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        6,
+        7
+      ],
+      "translation": [
+        384,
+        0,
+        448
+      ],
+      "district": "harbor",
+      "blocks": 17184,
+      "rooms": 3,
+      "routes": 6,
+      "hash": "47b40571ebcba7754d63016d9b77811008206274752c72053bce471a6b52a6aa",
+      "file": "valdoria_6_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "tile": [
+        7,
+        7
+      ],
+      "translation": [
+        448,
+        0,
+        448
+      ],
+      "district": "harbor",
+      "blocks": 19092,
+      "rooms": 1,
+      "routes": 3,
+      "hash": "4ce99178f362280549257bd884022649f675cb61ad7ede95a981164cb4483e41",
+      "file": "valdoria_7_7.schem",
+      "offset": [
+        0,
+        -4,
+        0
+      ]
+    }
+  ]
+}

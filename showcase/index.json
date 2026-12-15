@@ -1,0 +1,254 @@
+{
+  "base": {
+    "data_version": 3955,
+    "builds": {
+      "center": {
+        "file": "center.schem",
+        "sha256": "3f5525641b1494fad9e04425d8926615bb1b2ea7cb8fc058355ea8352b762b39",
+        "blocks": 9791,
+        "size_xyz": [
+          39,
+          38,
+          37
+        ],
+        "offset": [
+          -19,
+          -2,
+          -10
+        ]
+      },
+      "castle": {
+        "file": "castle.schem",
+        "sha256": "2600a26975a0cd858d59898e8f02e96ba3c0d4e73431524f6cfd3f31f40c093e",
+        "blocks": 28920,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "village": {
+        "file": "village.schem",
+        "sha256": "5517c856897f07d617193447f5c96493316153af15d7186fd81e5e8844f70a78",
+        "blocks": 23412,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "house": {
+        "file": "house.schem",
+        "sha256": "d4850555016999b3a34b062701588466fafd0f6b535d9edb39cdce016c4f4e24",
+        "blocks": 21208,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "ridge": {
+        "file": "ridge.schem",
+        "sha256": "2bb1c678cade109ffbd9c880fae1dd3c888ac2c7edebe0a95cc609f90ae2788e",
+        "blocks": 50629,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      }
+    }
+  },
+  "fabric": {
+    "data_version": 3955,
+    "builds": {
+      "center": {
+        "file": "center.schem",
+        "sha256": "967c589be578bb9249dbb47e5e88a21a6a21071fc380608e9b12a3e9ff220628",
+        "blocks": 9791,
+        "size_xyz": [
+          39,
+          38,
+          37
+        ],
+        "offset": [
+          -19,
+          -2,
+          -10
+        ]
+      },
+      "castle": {
+        "file": "castle.schem",
+        "sha256": "64f10824d4a851c0bc519a8dad512fd6c33bd2216b5966df1d3e639416088646",
+        "blocks": 28920,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "house": {
+        "file": "house.schem",
+        "sha256": "bf92466f5a23ae176b108d017c91bacc7b0cd1230081e8ff4c1f1fe58c898dab",
+        "blocks": 21208,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "village": {
+        "file": "village.schem",
+        "sha256": "5ad7741bc36cf06b4f46f1ef305c6737742b80255ab2088e623c02a5941e4b7a",
+        "blocks": 23412,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "ridge": {
+        "file": "ridge.schem",
+        "sha256": "fd445e4c2200785cc5e5e21f0cf0858a92b56462e3338746171e888a0f663093",
+        "blocks": 50629,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "valdoria": {
+        "file": "valdoria-r3.zip",
+        "sha256": "a56d2c4355d8691bb27f6293a531f8654e4309a3ce19fc90c3f26f6a3fe911a9",
+        "blocks": 1090517,
+        "tiles": 64
+      }
+    }
+  },
+  "paper": {
+    "data_version": 5023,
+    "builds": {
+      "center": {
+        "file": "center.schem",
+        "sha256": "5a6ced6a76916c73dc7bd4bdf4774b4a8cef5861f68551417f2c75785c21da5f",
+        "blocks": 9791,
+        "size_xyz": [
+          39,
+          38,
+          37
+        ],
+        "offset": [
+          -19,
+          -2,
+          -10
+        ]
+      },
+      "castle": {
+        "file": "castle.schem",
+        "sha256": "cf60911d78cb8613e068121fa426b885d2f9e3f97b07c23bfecd4b4d1fb0c4c3",
+        "blocks": 28920,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "house": {
+        "file": "house.schem",
+        "sha256": "7c39c490a33e0c2f6243e473dbf15fa5a8fbf9e86c00d00eb77cc8be3ab2dde7",
+        "blocks": 21208,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "village": {
+        "file": "village.schem",
+        "sha256": "b60280ac20cfc74bd9589e1332ea6e7555d87db26a9649c7a6c56470b09608bc",
+        "blocks": 23412,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "ridge": {
+        "file": "ridge.schem",
+        "sha256": "5e3d230c3e680667f9c8aa950d6568d01b850f4120fc10b65a10d97d6502b2c7",
+        "blocks": 50629,
+        "size_xyz": [
+          65,
+          55,
+          65
+        ],
+        "offset": [
+          -32,
+          -5,
+          -32
+        ]
+      },
+      "valdoria": {
+        "file": "valdoria-r3.zip",
+        "sha256": "8d4b9be7e34133f19a2353cb5dce18e7fb461f2653597238d55c4226d246fa01",
+        "blocks": 1090517,
+        "tiles": 64
+      }
+    }
+  }
+}
