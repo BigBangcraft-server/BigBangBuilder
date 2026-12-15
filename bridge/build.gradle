@@ -1,0 +1,23 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.21' }
+sourceSets.main.java.srcDir('../protocol/src')
+group = 'craft.bbb'
+version = '1.0.0-rc1'
+repositories { mavenCentral() }
+dependencies {
+ if(file('../local/worldedit.jar').exists()) modLocalRuntime files('../local/worldedit.jar')
+ minecraft 'com.mojang:minecraft:1.21.1'
+ mappings loom.officialMojangMappings()
+ modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+ modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+tasks.register('paths') { doLast { file('build').mkdirs(); file('build/cp').text = sourceSets.main.compileClasspath.asPath } }
+loom { runs { client {
+    if (project.hasProperty("bbbRunDir")) {
+        runDir = project.property("bbbRunDir")
+    }
+    vmArg '-Dbbb.studio=true'
+    vmArg '-Xmx2G'
+    programArgs '--username','Builder','--width','1024','--height','680'
+} } }
