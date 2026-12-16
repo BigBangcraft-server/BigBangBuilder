@@ -1,0 +1,35 @@
+{
+  "anchor": [
+    150,
+    -59,
+    105
+  ],
+  "passed": true,
+  "revision": 5,
+  "routes": {
+    "balcao": {
+      "passed": true,
+      "reached": 26
+    },
+    "cura": {
+      "passed": true,
+      "reached": 14
+    },
+    "entrada": {
+      "passed": true,
+      "reached": 10
+    },
+    "espera": {
+      "passed": true,
+      "reached": 14
+    },
+    "pc": {
+      "passed": true,
+      "reached": 14
+    },
+    "repouso": {
+      "passed": true,
+      "reached": 21
+    }
+  }
+}

@@ -118,3 +118,9 @@ As legendas distinguem capturas reais do Minecraft das vistas do motor. Os arqui
 ---
 
 [Instalação](setup.md) · [Oficina](workshop.md) · [Galeria](gallery.md) · [Valdória](city.md) · [Servidores](servers.md) · [MCP](mcp.md) · [Verificação](checks.md)
+
+## Centro P03
+
+Pacote de demonstração com a construção, capturas, percursos e arquivos para o WorldEdit.
+
+[Pacote completo](../../showcase/centro-p03/CentroP03.zip) · [Schematic](../../showcase/centro-p03/CentroP03/P03-Centro-Pokemon.schem) · [Pacote WorldEdit](../../showcase/centro-p03/CentroP03/P03-WorldEdit.zip)

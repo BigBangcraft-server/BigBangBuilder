@@ -118,3 +118,9 @@ The labels on the illustrations distinguish actual Minecraft captures from engin
 ---
 
 [Setup](setup.md) · [Workshop](workshop.md) · [Gallery](gallery.md) · [Valdória](city.md) · [Servers](servers.md) · [MCP](mcp.md) · [Verification](checks.md)
+
+## Centro P03
+
+Demo package with the build, screenshots, route checks, and WorldEdit files.
+
+[Full package](../../showcase/centro-p03/CentroP03.zip) · [Schematic](../../showcase/centro-p03/CentroP03/P03-Centro-Pokemon.schem) · [WorldEdit package](../../showcase/centro-p03/CentroP03/P03-WorldEdit.zip)
