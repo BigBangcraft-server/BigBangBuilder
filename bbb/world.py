@@ -163,7 +163,7 @@ class World:
             )["states"]
         return vals
 
-    def plan(self, desired, baseline=None):
+    def plan(self, desired, baseline=None, *, batch_limit=None):
         if self.channel != "world":
             raise PermissionError("Observation only")
         keys = sorted(desired, key=lambda p: (p[1], p[2], p[0]))
@@ -185,6 +185,10 @@ class World:
             int(self.cap.get("maxBatch", 1024)),
             256 if self.cap.get("mspt", 0) > 40 else 1024,
         )
+        if batch_limit is not None:
+            if not 1 <= batch_limit <= 1024:
+                raise ValueError("Invalid timelapse batch limit")
+            size = min(size, batch_limit, max(1, len(rows) // 3))
         return dict(
             batchSize=size,
             server=self.id,
@@ -195,7 +199,7 @@ class World:
             approval=[batch_hash(r) for r in chunks(rows, size)],
         )
 
-    def execute(self, plan, journal, *, checkpoint=lambda: None):
+    def execute(self, plan, journal, *, checkpoint=lambda: None, before_batch=None):
         if (
             self.channel != "world"
             or self.id != plan["server"]
@@ -248,6 +252,8 @@ class World:
             pending.append((group, key))
         for group, key in pending:
             checkpoint()
+            if before_batch is not None:
+                before_batch()
             uncertain = confirmed(key).with_suffix(".uncertain")
             atomic(uncertain, key.encode())
             rpc("world", "apply", self.spool, server=self.id, rows=group, approval=key)

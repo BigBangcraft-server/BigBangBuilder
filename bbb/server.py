@@ -8,7 +8,7 @@ from typing import Literal
 from mcp.server.fastmcp import FastMCP, Image
 from PIL import Image as PIL
 
-from . import __version__, api, codec, design, palette, render, world
+from . import __version__, api, codec, design, palette, render, timelapse, world
 from . import operations as ops
 from .store import Project, pack, valid
 
@@ -295,6 +295,38 @@ def world_preview(
 def world_apply(project: str, preview: str) -> dict:
     """Apply exact approved preview only on explicit authorization. Includes previously previewed reversals."""
     return ops.apply(Project(project), preview)
+
+
+@tool()
+def timelapse_preview(
+    project: str,
+    revision: int,
+    destination: str,
+    anchor: list[int],
+    batch_limit: int = 24,
+) -> dict:
+    """Prepare the smaller approved batches for a timelapse on an enrolled Fabric server."""
+    if ops.destination_config(destination)["mode"] != "fabric":
+        raise ValueError("Timelapse requires a Fabric destination")
+    return ops.preview(
+        Project(project), revision, destination, anchor, batch_limit=batch_limit
+    )
+
+
+@tool()
+def timelapse_record(
+    project: str,
+    revision: int,
+    client: str,
+    camera: list[float],
+    anchor: list[int] | None = None,
+    preview: str | None = None,
+    interval: float = 0.25,
+) -> dict:
+    """Record a live MP4. Supply a Studio anchor or an explicitly approved timelapse preview."""
+    return timelapse.record(
+        Project(project), revision, client, camera, anchor, preview, interval
+    )
 
 
 @tool()

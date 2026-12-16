@@ -54,3 +54,7 @@ A captura acima mostra a cidade inicial no Paper. Os downloads da revisão 3 con
 
 Documentação original · [Apache-2.0](LICENSE) · Imagens e créditos · [NOTICE](NOTICE)<br>
 Projeto independente da comunidade. Minecraft, Pokémon e marcas relacionadas pertencem aos respectivos titulares.
+
+## Timelapse ao vivo
+
+Veja o [guia de timelapse com AutoDoc](TIMELAPSE.md).

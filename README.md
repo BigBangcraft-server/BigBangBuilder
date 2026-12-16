@@ -54,3 +54,7 @@ The in-game view above shows the initial city in Paper. The revision 3 downloads
 
 Original documentation · [Apache-2.0](LICENSE) · Media and credits · [NOTICE](NOTICE)<br>
 Independent community project. Minecraft, Pokémon and related marks belong to their respective owners.
+
+## Live timelapse
+
+See the [AutoDoc timelapse guide](TIMELAPSE.md).

@@ -10,8 +10,12 @@ from . import codec, palette, policy, world, terrain
 from .store import HOME, pack, valid
 
 
+def destination_config(name):
+    return json.loads((HOME.parent / "destinations.json").read_text())[valid(name)]
+
+
 def target(name):
-    cfg = json.loads((HOME.parent / "destinations.json").read_text())[valid(name)]
+    cfg = destination_config(name)
     if cfg["mode"] == "lab":
         from .studio import Lab
 
@@ -92,7 +96,7 @@ def check_binding(p, w, info):
         raise PermissionError("PREVIEW_SCOPE_CHANGED")
 
 
-def preview(p, r, destination, anchor, baseline=None):
+def preview(p, r, destination, anchor, baseline=None, *, batch_limit=None):
     w = target(destination)
     if w.channel != "world":
         raise PermissionError("Observer has no write access")
@@ -127,7 +131,11 @@ def preview(p, r, destination, anchor, baseline=None):
         for x, y, z, _ in prior["snapshot"]:
             desired.setdefault((x, y, z), codec.AIR)
     # New construction only occupies empty positions. Existing edits must not be overwritten.
-    plan = w.plan(desired, prev)
+    plan = (
+        w.plan(desired, prev)
+        if batch_limit is None
+        else w.plan(desired, prev, batch_limit=batch_limit)
+    )
     result = explain(
         p,
         plan,
@@ -142,13 +150,14 @@ def preview(p, r, destination, anchor, baseline=None):
             binding=binding(p, w),
             baseline=baseline,
             baseline_hash=baseline_hash,
+            **({"timelapse": True} if batch_limit is not None else {}),
         ),
     )
     result.update(variant=variant, project_policy=policy.config(p)["mode"])
     return result
 
 
-def apply(p, key):
+def apply(p, key, *, before_batch=None):
     plan, info = verified_plan(p, key)
     w = target(info["destination"])
     with (
@@ -194,7 +203,11 @@ def apply(p, key):
             cfg = policy.config(p)
             if cfg["mode"] == "review" and key not in cfg.get("approved", []):
                 raise PermissionError("HUMAN_APPROVAL_PENDING")
-        n = w.execute(plan, journal)
+        n = (
+            w.execute(plan, journal)
+            if before_batch is None
+            else w.execute(plan, journal, before_batch=before_batch)
+        )
         snap = []
         if not info["undo"]:
             protected = set(map(tuple, plan.get("protected", [])))

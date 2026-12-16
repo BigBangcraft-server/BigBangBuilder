@@ -84,3 +84,7 @@ Para cada destino execute tools/corridor.py SPOOL DIRETORIO apply e confira a im
 make acceptance reúne as evidências existentes da máquina de homologação e falha se encontrá-las incompletas. O teste de contrato usa um cliente MCP de teste com três perfis e não chama outros modelos. A análise de desempenho é local, com um jogador. As amostras de MSPT refletem a média exposta por cada servidor. O pico de memória medido é do processo Python.
 
 Para uma família de madeira de mod, materials.tones pode definir uma amostra RGB pela família, por exemplo `{"ebony":[48,30,21]}`. Os tons padrão são aproximações. A seleção conserva a forma e tenta o tom mais próximo entre as alternativas existentes. Uma família desconhecida sem tom nem regra explícita permanece pendente.
+
+## Timelapse ao vivo com AutoDoc
+
+Veja o [guia de timelapse](TIMELAPSE.md).
