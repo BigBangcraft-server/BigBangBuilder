@@ -20,6 +20,7 @@ def capture(target, revision=4):
                 "pose",
                 lab.root,
                 server=lab.w.id,
+                dimension=lab.w.cap["dimension"],
                 at=[point[0] - 92, point[1] + 11, point[2] + 15]
                 if revision == 4
                 else point,

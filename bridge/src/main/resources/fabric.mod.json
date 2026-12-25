@@ -1,1 +1,1 @@
-{"schemaVersion":1,"id":"bigbangbuilder","version":"1.0.0-rc1","name":"BigBangBuilder","environment":"*","entrypoints":{"main":["craft.bbb.Bridge"],"client":["craft.bbb.Studio"]},"depends":{"minecraft":"1.21.1","java":">=21","fabric-api":"*","fabricloader":">=0.16.0"}}
+{"schemaVersion":1,"id":"bigbangbuilder","version":"1.0.0-rc1.dim1","name":"BigBangBuilder","environment":"*","entrypoints":{"main":["craft.bbb.Bridge"],"client":["craft.bbb.Studio"]},"depends":{"minecraft":"1.21.1","java":">=21","fabric-api":"*","fabricloader":">=0.16.0"}}

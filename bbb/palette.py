@@ -40,7 +40,9 @@ SHAPES = (
 def catalog(w):
     if w.channel != "world" or w.cap.get("protocol") != 2:
         raise ValueError("Need a protocol v2 adapter")
-    info = world.rpc("world", "catalog", w.spool, server=w.id)
+    info = world.rpc(
+        "world", "catalog", w.spool, server=w.id, dimension=w.cap.get("dimension")
+    )
     raw = set(info["blocks"])
     allowed = (
         raw
@@ -134,9 +136,14 @@ def resolve(p, r, w, destination):
     candidates = sorted({a for row in choices.values() for a, _ in row})
     known = {}
     for group in world.chunks(candidates):
-        result = world.rpc("world", "states", w.spool, server=w.id, states=group)[
-            "states"
-        ]
+        result = world.rpc(
+            "world",
+            "states",
+            w.spool,
+            server=w.id,
+            dimension=w.cap.get("dimension"),
+            states=group,
+        )["states"]
         known.update(zip(group, result, strict=True))
     selected = {
         v: next(((a, why) for a, why in opts if known[a]), None)
@@ -165,6 +172,7 @@ def resolve(p, r, w, destination):
         source=hash_file(p.file(r)),
         server=w.id,
         destination=valid(destination),
+        dimension=w.cap.get("dimension"),
         version=w.cap["version"],
         data_version=w.cap["dataVersion"],
         catalog=registry_id,
@@ -205,6 +213,8 @@ def read(p, key, w=None, *, revision=None):
     ):
         raise ValueError("Variant modified")
     if w is not None:
+        if w.cap.get("scopedBatch") and info.get("dimension") != w.cap["dimension"]:
+            raise ValueError("VARIANT_DIMENSION_CHANGED")
         registry, _, fingerprint = catalog(w)
         if fingerprint != info["catalog"] or w.id != info["server"]:
             raise ValueError("CATALOG_CHANGED")

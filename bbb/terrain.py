@@ -99,7 +99,7 @@ def capture(p, w, low, high):
     )
     key = graph.digest(data)
     codec.atomic(p.dir / "terrain" / key, zlib.compress(pack(data).encode()))
-    return dict(snapshot=key, columns=len(columns), bounds=[low, high], server=w.id)
+    return dict(snapshot=key, columns=len(columns), bounds=[low, high], server=w.id, dimension=w.cap["dimension"])
 
 
 def load(p, key):

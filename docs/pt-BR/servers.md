@@ -6,7 +6,7 @@ Somente o operador cadastra um destino. A RC usa uma pasta privada na mesma máq
 
 | Destino | Ambiente | Ponte e política do servidor |
 | --- | --- | --- |
-| Fabric 1.21.1 | Java 21 + Fabric API | `mods/bigbangbuilder-1.0.0-rc1.jar` · `config/bigbangbuilder.json` |
+| Fabric 1.21.1 | Java 21 + Fabric API | `mods/bigbangbuilder-1.0.0-rc1.dim1.jar` · `config/bigbangbuilder.json` |
 | Paper 26.3 | Java 25 · build testada 277 | `plugins/bigbangbuilder-paper-1.0.0-rc1.jar` · `plugins/BigBangBuilder/policy.json` |
 
 Jogadores comuns não precisam do inspetor do Builder. Os clientes de Studio e laboratório devem ficar em instalações dedicadas. Nunca habilite os privilégios do Studio em um servidor compartilhado. A configuração abaixo é destinada a operadores que já possuem a ponte correspondente.
@@ -21,7 +21,9 @@ Use uma pasta privada com modo `0700` em um sistema de arquivos local compatíve
 }
 ```
 
-No Fabric, troque o modo para `fabric` e use o módulo correspondente. A política mínima abaixo atende ao exercício do portão e aceita poucos materiais de propósito. O Centro completo precisaria de uma paleta própria revisada.
+Os exemplos desta seção usam Paper. Em um servidor Fabric dedicado, use o modo `fabric` e inclua `"dimension":"minecraft:overworld"` no destino e em **cada** região. Para os demais mundos use `minecraft:the_nether` ou `minecraft:the_end`, com um destino por dimensão. Informe coordenadas absolutas. No Fabric prevalece `deny`, seguido de `inspect` (somente leitura), `review` e `auto`. Atualize cliente e ponte juntos e refaça prévias e aprovações de lote.
+
+A política mínima abaixo atende ao exercício do portão e aceita poucos materiais de propósito. O Centro completo precisaria de uma paleta própria revisada.
 
 ```json
 {

@@ -20,10 +20,19 @@ def target(name):
         from .studio import Lab
 
         lab = Lab(policy.local_folder(cfg))
-        if cfg["server"] != lab.w.id:
+        if (
+            cfg["server"] != lab.w.id
+            or cfg.get("dimension", lab.w.cap["dimension"]) != lab.w.cap["dimension"]
+        ):
             raise PermissionError("Wrong lab")
         return lab.w
-    endpoint = world.World(policy.local_folder(cfg), cfg["mode"] == "observe")
+    if cfg["mode"] == "fabric" and cfg.get("dimension") not in world.FABRIC_DIMENSIONS:
+        raise PermissionError("Explicit Fabric dimension required")
+    endpoint = world.World(
+        policy.local_folder(cfg),
+        cfg["mode"] == "observe",
+        dimension=cfg.get("dimension"),
+    )
     if (
         cfg["mode"] not in ("fabric", "paper", "observe")
         or (cfg["mode"] != "observe" and endpoint.cap.get("protocol") != 2)
@@ -56,6 +65,8 @@ def explain(p, plan, extra):
     codec.atomic(plan_path(p, key), pack(dict(plan=plan, extra=extra)).encode())
     return dict(
         preview=key,
+        dimension=plan["dimension"],
+        server=plan["server"],
         blocks=len(plan["rows"]),
         sample=plan["rows"][:8],
         approvals=plan["approval"],
@@ -80,6 +91,8 @@ def binding(p, w):
         k: w.cap.get(k)
         for k in ("protocol", "version", "dataVersion", "lab", "regions")
     }
+    if w.cap.get("scopedBatch"):
+        caps["scopedBatch"] = True
     return world.digest(pack([endpoint_id(w), scope, caps]).encode())
 
 
@@ -97,6 +110,8 @@ def check_binding(p, w, info):
 
 
 def preview(p, r, destination, anchor, baseline=None, *, batch_limit=None):
+    if len(anchor) != 3 or any(type(v) is not int for v in anchor):
+        raise ValueError("Use an integer XYZ anchor")
     w = target(destination)
     if w.channel != "world":
         raise PermissionError("Observer has no write access")

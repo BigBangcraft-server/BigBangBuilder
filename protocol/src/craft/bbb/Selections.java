@@ -4,6 +4,9 @@ import java.util.*;
 
 /** Ephemeral selection only. Neither naming nor reading corners grants world permissions. */
 public final class Selections {
+  private final String dimension;
+  public Selections() { this("minecraft:overworld"); } // Paper remains Overworld-only.
+  public Selections(String dimension) { this.dimension = Objects.requireNonNull(dimension); }
   private final Map<UUID, int[][]> positions = new HashMap<>();
   private final Map<String, int[][]> named = new HashMap<>();
 
@@ -26,7 +29,7 @@ public final class Selections {
       lo[a] = Math.min(pair[0][a],pair[1][a]);
       hi[a] = Math.max(pair[0][a],pair[1][a]);
     }
-    return Map.of("selection",key,"low",lo,"high",hi,"dimension","minecraft:overworld");
+    return Map.of("selection",key,"low",lo,"high",hi,"dimension",dimension);
   }
   public void clear(){positions.clear(); named.clear();}
 }

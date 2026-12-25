@@ -97,6 +97,7 @@ def pose(at, yaw=0, pitch=0, walk=False, day=3200):
         "world",
         "pose",
         server="studio",
+        dimension="minecraft:overworld",
         at=at,
         yaw=yaw,
         pitch=pitch,
@@ -127,8 +128,12 @@ def walk(points):
     )
 
 
-def batch_hash(rows):
-    return digest("".join(str(v) + "\n" for row in rows for v in row).encode())
+FABRIC_DIMENSIONS = {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"}
+
+
+def batch_hash(rows, scope=""):
+    payload = "".join(str(v) + "\n" for row in rows for v in row)
+    return digest((scope + payload).encode())
 
 
 def equal(actual, target):
@@ -144,15 +149,38 @@ def equal(actual, target):
 
 
 class World:
-    def __init__(self, spool=SPOOL, observer=False):
+    def __init__(self, spool=SPOOL, observer=False, *, dimension=None):
         self.spool = Path(spool)
         self.channel = "client" if observer else "world"
-        self.cap = rpc(self.channel, "cap", self.spool)
+        # Local Studio has an explicit flat test world. Dedicated Fabric always
+        # requires a dimension from the enrolled destination, even for discovery.
+        if dimension is None and self.spool == SPOOL and not observer:
+            dimension = "minecraft:overworld"  # Built-in Studio only
+        request = {} if dimension is None else {"dimension": dimension}
+        self.cap = rpc(self.channel, "cap", self.spool, **request)
         self.id = self.cap["server"]
+        if dimension is not None and dimension != self.cap["dimension"]:
+            raise PermissionError("Wrong dimension")
+        if self.cap["mode"] == "fabric" and self.cap.get("protocol") == 2:
+            if (
+                dimension not in FABRIC_DIMENSIONS
+                or self.cap.get("scopedBatch") is not True
+            ):
+                raise PermissionError(
+                    "Explicit Fabric dimension and updated bridge required"
+                )
+
+    def batch_key(self, rows):
+        scope = ""
+        if self.cap.get("scopedBatch"):
+            scope = f"bbb-dim-v1\n{self.id}\n{self.cap['dimension']}\n"
+        return batch_hash(rows, scope)
 
     def snapshot(self, positions):
         vals = []
         for rows in chunks(list(positions)):
+            if any(len(pt) != 3 or any(type(v) is not int for v in pt) for pt in rows):
+                raise ValueError("Use three integer coordinates per position")
             vals += rpc(
                 self.channel,
                 "read",
@@ -196,7 +224,7 @@ class World:
             rows=rows,
             protected=protected,
             conflicts=conflicts,
-            approval=[batch_hash(r) for r in chunks(rows, size)],
+            approval=[self.batch_key(r) for r in chunks(rows, size)],
         )
 
     def execute(self, plan, journal, *, checkpoint=lambda: None, before_batch=None):
@@ -208,7 +236,7 @@ class World:
         ):
             raise PermissionError("Pending conflicts or wrong target")
         groups = list(chunks(plan["rows"], plan.get("batchSize", 1024)))
-        if [batch_hash(r) for r in groups] != plan["approval"]:
+        if [self.batch_key(r) for r in groups] != plan["approval"]:
             raise ValueError("Stale preview")
         if not journal.exists():
             atomic(journal, json.dumps(plan).encode())
@@ -246,6 +274,7 @@ class World:
                     "check",
                     self.spool,
                     server=self.id,
+                    dimension=plan["dimension"],
                     rows=group,
                     approval=key,
                 )
@@ -256,7 +285,15 @@ class World:
                 before_batch()
             uncertain = confirmed(key).with_suffix(".uncertain")
             atomic(uncertain, key.encode())
-            rpc("world", "apply", self.spool, server=self.id, rows=group, approval=key)
+            rpc(
+                "world",
+                "apply",
+                self.spool,
+                server=self.id,
+                dimension=plan["dimension"],
+                rows=group,
+                approval=key,
+            )
             after = self.snapshot([r[:3] for r in group])
             if not all(equal(s, r[4]) for s, r in zip(after, group, strict=True)):
                 raise RuntimeError("Readback mismatch")
@@ -273,11 +310,14 @@ class World:
         protected = []
         if plan["dimension"] != self.cap["dimension"]:
             raise ValueError("Wrong dimension")
-        for group in chunks(plan["rows"], plan.get("batchSize", 1024)):
+        groups = list(chunks(plan["rows"], plan.get("batchSize", 1024)))
+        if [self.batch_key(rows) for rows in groups] != plan["approval"]:
+            raise ValueError("Stale journal scope")
+        for group in groups:
             receipt = (
                 journal.parent
                 / (journal.name + ".batches")
-                / (batch_hash(group) + ".json")
+                / (self.batch_key(group) + ".json")
             )
             if not receipt.exists() or receipt.with_suffix(".preserve").exists():
                 protected.extend(row[:3] for row in group)

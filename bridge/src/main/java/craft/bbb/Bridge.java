@@ -11,16 +11,40 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // Private local spool. External servers opt in with a JVM property AND an operator-owned policy.
 public class Bridge implements ModInitializer {
-  static final Selections selections = new Selections();
+  static final Map<String,Selections> selections = new HashMap<>();
+  static final String OVERWORLD = "minecraft:overworld";
+  static final String NETHER = "minecraft:the_nether";
+  static final String END = "minecraft:the_end";
+  static String dimension(JsonObject value) {
+    check(value.has("dimension") && value.get("dimension").isJsonPrimitive()
+        && value.getAsJsonPrimitive("dimension").isString(), "Explicit dimension required");
+    String dim = str(value,"dimension");
+    check(Set.of(OVERWORLD, NETHER, END).contains(dim), "Unsupported dimension");
+    return dim;
+  }
+  static ServerLevel level(MinecraftServer server, String dimension) {
+    var key = switch (dimension) {
+      case OVERWORLD -> Level.OVERWORLD;
+      case NETHER -> Level.NETHER;
+      case END -> Level.END;
+      default -> throw new IllegalArgumentException("Unsupported dimension");
+    };
+    return Objects.requireNonNull(server.getLevel(key), "Dimension unavailable");
+  }
+  static Selections selections(String dimension) {
+    return selections.computeIfAbsent(dimension, Selections::new);
+  }
   static int mark(net.minecraft.commands.CommandSourceStack src,String cmd,String name) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
     var player=src.getPlayerOrException();
-    if(player.level()!=src.getServer().overworld())return 0;
+    String dimension = player.level().dimension().location().toString();
+    if(!Set.of(OVERWORLD, NETHER, END).contains(dimension)) return 0;
     BlockPos pos=player.blockPosition();
-    var msg=selections.mark(player.getUUID(),cmd,name,pos.getX(),pos.getY(),pos.getZ());
+    var msg=selections(dimension).mark(player.getUUID(),cmd,name,pos.getX(),pos.getY(),pos.getZ());
     src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(msg),false);
     return 1;
   }
@@ -33,7 +57,16 @@ public class Bridge implements ModInitializer {
     return o.get(k).getAsString();
   }
   static BlockPos pos(JsonArray a) {
-    return new BlockPos(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt());
+    int[] xyz = new int[3];
+    for (int i = 0; i < xyz.length; i++) {
+      JsonPrimitive raw = a.get(i).getAsJsonPrimitive();
+      check(raw.isNumber() && raw.getAsString().matches("-?(0|[1-9][0-9]{0,7})"),
+          "Integer coordinate required");
+      xyz[i] = Integer.parseInt(raw.getAsString());
+    }
+    check(Math.abs(xyz[0]) < 30000000 && Math.abs(xyz[2]) < 30000000,
+          "Coordinate out of range");
+    return new BlockPos(xyz[0], xyz[1], xyz[2]);
   }
   static int[] xyz(BlockPos p) {
     return new int[] {p.getX(), p.getY(), p.getZ()};
@@ -114,32 +147,64 @@ public class Bridge implements ModInitializer {
       }
     });
   }
-  static JsonObject permissions(MinecraftServer s) throws Exception {
-    if (s.isDedicatedServer())
-      return JsonParser.parseString(Files.readString(policy)).getAsJsonObject();
-    return JsonParser
-        .parseString("{\"server\":\"studio\",\"regions\":[{\"min\":[-512,-62,-512],\"max\":[512,"
-            + "310,512],\"mode\":\"auto\"}]}")
-        .getAsJsonObject();
+  static JsonObject permissions(MinecraftServer s, String dim) throws Exception {
+    if (!s.isDedicatedServer()) {
+      JsonObject studio = new JsonObject();
+      studio.addProperty("server","studio");
+      var region = new JsonObject();
+      region.addProperty("dimension",dim);
+      region.addProperty("mode","auto");
+      region.add("min",gson.toJsonTree(new int[]{-512,-62,-512}));
+      region.add("max",gson.toJsonTree(new int[]{512,310,512}));
+      studio.add("regions",gson.toJsonTree(List.of(region)));
+      return studio;
+    }
+    JsonObject pol = JsonParser.parseString(Files.readString(policy)).getAsJsonObject();
+    JsonArray scoped = new JsonArray();
+    for (var entry : pol.getAsJsonArray("regions")) {
+      var region = entry.getAsJsonObject();
+      if (!dimension(region).equals(dim)) continue;
+      var lo = region.getAsJsonArray("min");
+      var hi = region.getAsJsonArray("max");
+      check(lo.size()==3 && hi.size()==3, "Invalid region coordinates");
+      pos(lo);
+      pos(hi);
+      for(int i=0;i<3;i++) check(lo.get(i).getAsInt()<=hi.get(i).getAsInt(), "Inverted region");
+      scoped.add(region);
+    }
+    check(!scoped.isEmpty(), "Dimension not authorized");
+    pol.add("regions",scoped);
+    return pol;
   }
-  static String mode(JsonObject pol, BlockPos p) {
-    String m = "deny";
-    boolean found = false;
-    for (JsonElement e : pol.getAsJsonArray("regions")) {
-      var r = e.getAsJsonObject();
-      var lo = pos(r.getAsJsonArray("min"));
-      var hi = pos(r.getAsJsonArray("max"));
-      if (p.getX() >= lo.getX() && p.getX() <= hi.getX() && p.getY() >= lo.getY()
-          && p.getY() <= hi.getY() && p.getZ() >= lo.getZ() && p.getZ() <= hi.getZ()) {
-        String v = str(r, "mode");
-        if (!v.equals("auto") && !v.equals("review"))
-          return "deny";
-        if (!found || v.equals("review"))
-          m = v;
-        found = true;
+  // Validate and decode once per RPC, outside the per-block neighbour loop.
+  record Region(BlockPos lo, BlockPos hi, String mode) {
+    boolean contains(BlockPos p) {
+      return p.getX() >= lo.getX() && p.getX() <= hi.getX()
+          && p.getY() >= lo.getY() && p.getY() <= hi.getY()
+          && p.getZ() >= lo.getZ() && p.getZ() <= hi.getZ();
+    }
+  }
+  static List<Region> regions(JsonObject pol) {
+    var result = new ArrayList<Region>();
+    for (var item : pol.getAsJsonArray("regions")) {
+      var r = item.getAsJsonObject();
+      result.add(new Region(pos(r.getAsJsonArray("min")), pos(r.getAsJsonArray("max")),
+          str(r, "mode")));
+    }
+    return result;
+  }
+  static String mode(List<Region> regions, BlockPos p) {
+    String result = "deny";
+    for (var r : regions) {
+      if (!r.contains(p)) continue;
+      switch (r.mode()) {
+        case "inspect" -> result = "inspect";
+        case "review" -> { if (!result.equals("inspect")) result = "review"; }
+        case "auto" -> { if (result.equals("deny")) result = "auto"; }
+        default -> { return "deny"; }
       }
     }
-    return m;
+    return result;
   }
   static boolean allowedExternal(BlockState state, JsonObject pol) {
     if (state.isAir())
@@ -150,17 +215,18 @@ public class Bridge implements ModInitializer {
   }
   static Object run(MinecraftServer s, JsonObject q) throws Exception {
     boolean dev = !s.isDedicatedServer();
-    ServerLevel w = s.overworld();
+    String dim = dimension(q);
+    ServerLevel w = level(s, dim);
     String op = str(q, "op");
-    JsonObject pol = permissions(s);
+    JsonObject pol = permissions(s, dim);
     String id = str(pol, "server");
+    check(!id.isBlank() && !id.contains("\n") && !id.contains("\r"), "Invalid server id");
     if (op.equals("cap"))
       return Map.of("server", id, "mode", dev ? "studio" : "fabric", "dimension",
-          "minecraft:overworld", "regions", pol.get("regions"), "maxBatch", 2048, "version",
+          dim, "scopedBatch", true, "regions", pol.get("regions"), "maxBatch", 2048, "version",
           "1.21.1","protocol",2,"dataVersion",3955,"mspt",s.getAverageTickTimeNanos()/1e6);
     check(id.equals(str(q, "server")), "Server changed");
-    if(q.has("dimension"))check(str(q,"dimension").equals("minecraft:overworld"),"Wrong dimension");
-    if(op.equals("selection"))return selections.get(str(q,"selection"));
+    if(op.equals("selection"))return selections(dim).get(str(q,"selection"));
     if(op.equals("catalog")){
       var keys=net.minecraft.core.registries.BuiltInRegistries.BLOCK.keySet().stream().map(Object::toString).sorted().toList();
       return Map.of("blocks",keys,"allowed",dev || !pol.has("allowBlocks") ? new JsonArray() : pol.get("allowBlocks"));
@@ -174,9 +240,16 @@ public class Bridge implements ModInitializer {
       }catch(Exception invalid){result.add("");}
       return Map.of("states",result);
     }
+    var limits = regions(pol);
     if (dev && op.equals("pose")) {
       var player = s.getPlayerList().getPlayers().getFirst();
       var v = q.getAsJsonArray("at");
+      check(v.size()==3,"Expected three coordinates");
+      for (var coord:v) check(coord.getAsJsonPrimitive().isNumber() &&
+          Double.isFinite(coord.getAsDouble()), "Invalid pose");
+      var here = BlockPos.containing(v.get(0).getAsDouble(), v.get(1).getAsDouble(), v.get(2).getAsDouble());
+      check(!w.isOutsideBuildHeight(here) && w.getWorldBorder().isWithinBounds(here)
+          && mode(limits,here).equals("auto"), "Pose out of bounds");
       player.setGameMode(q.get("walk").getAsBoolean() ? GameType.ADVENTURE : GameType.SPECTATOR);
       w.setDayTime(q.has("time") ? q.get("time").getAsLong() : 3200);
       w.setWeatherParameters(6000, 0, false, false);
@@ -194,8 +267,9 @@ public class Bridge implements ModInitializer {
     boolean approval = false;
     for (var e : rows) {
       var a = e.getAsJsonArray();
+      check(a.size() == (write ? 5 : 3), "Invalid row width");
       var p = pos(a);
-      String m = mode(pol, p);
+      String m = mode(limits, p);
       check(!m.equals("deny") && !w.isOutsideBuildHeight(p) && w.getWorldBorder().isWithinBounds(p),
           "Region denied " + p);
       check(dev || w.hasChunkAt(p), "Unloaded " + p);
@@ -203,6 +277,7 @@ public class Bridge implements ModInitializer {
       String old = BlockStateParser.serialize(current);
       check(!current.hasBlockEntity() || dev, "Protected block entity " + p);
       if (write) {
+        check(!m.equals("inspect"), "Read-only boundary " + p);
         check(old.equals(a.get(3).getAsString()), "Concurrent edit " + p);
         var target = BlockStateParser
                          .parseForBlock(w.registryAccess().lookupOrThrow(Registries.BLOCK),
@@ -213,8 +288,9 @@ public class Bridge implements ModInitializer {
               "Block outside allowlist");
           for (var d : net.minecraft.core.Direction.values()) {
             var near = p.relative(d);
-            String n = mode(pol, near);
-            check(!n.equals("deny") && w.hasChunkAt(near)
+            String n = mode(limits, near);
+            check(!n.equals("deny") && !w.isOutsideBuildHeight(near)
+                    && w.getWorldBorder().isWithinBounds(near) && w.hasChunkAt(near)
                     && allowedExternal(w.getBlockState(near), pol),
                 "Unsafe boundary " + p);
             if (n.equals("review"))
@@ -228,14 +304,16 @@ public class Bridge implements ModInitializer {
       } else
         result.add(old);
     }
-    if (approval) {
+    if (write) {
       var digest = java.security.MessageDigest.getInstance("SHA-256");
+      digest.update(("bbb-dim-v1\n"+id+"\n"+dim+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
       for (var el : rows)
         for (var val : el.getAsJsonArray())
           digest.update(
               (val.getAsString() + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
       String hash = HexFormat.of().formatHex(digest.digest());
-      check(hash.equals(key) && pol.has("approved")
+      check(hash.equals(key), "Stale batch or dimension mismatch");
+      if (approval) check(pol.has("approved")
               && pol.getAsJsonArray("approved").contains(new JsonPrimitive(hash)),
           "Review required " + hash);
     }

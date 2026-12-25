@@ -170,7 +170,7 @@ def register(app):
         """Read an operator/name selection registered with /bbb terreno salvar."""
         w = operations.target(destination)
         return world.rpc(
-            w.channel, "selection", w.spool, server=w.id, selection=selection
+            w.channel, "selection", w.spool, server=w.id, dimension=w.cap["dimension"], selection=selection
         )
 
     @app.tool()

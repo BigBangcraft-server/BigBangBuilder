@@ -12,7 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-base = "BigBangBuilder-1.0.0-rc1"
+base = "BigBangBuilder-1.0.0-rc1.dim1"
 target = Path("dist") / (base + ".zip")
 target.parent.mkdir(exist_ok=True)
 patterns = [
@@ -50,7 +50,7 @@ patterns = [
     "paper/*.gradle",
     "studio/src/**/*.java",
     "build/view",
-    "bridge/build/libs/bigbangbuilder-1.0.0-rc1.jar",
+    "bridge/build/libs/bigbangbuilder-1.0.0-rc1.dim1.jar",
     "paper/build/libs/bigbangbuilder-paper-1.0.0-rc1.jar",
     "studio/build/inspector.jar",
     "LOCAL.md",
@@ -107,7 +107,7 @@ with ZipFile(target, "w") as z:
         "MANIFEST.json",
         json.dumps(
             dict(
-                version="1.0.0-rc1",
+                version="1.0.0-rc1.dim1",
                 protocols=dict(
                     bridge=2,
                     database=2,

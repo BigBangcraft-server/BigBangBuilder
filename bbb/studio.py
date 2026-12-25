@@ -9,7 +9,7 @@ from . import codec, world
 class Lab:
     def __init__(self, spool):
         self.root = Path(spool)
-        self.w = world.World(self.root)
+        self.w = world.World(self.root, dimension="minecraft:overworld")
         client = self.client("cap")
         mode = self.w.cap["mode"]
         if not (
@@ -36,6 +36,7 @@ class Lab:
             "pose",
             self.root,
             server=self.w.id,
+            dimension=self.w.cap["dimension"],
             at=at,
             yaw=yaw,
             pitch=pitch,
@@ -157,7 +158,7 @@ def run(
     w.execute(plan, journal, checkpoint=checkpoint)
     report.update(
         applySeconds=time.monotonic() - start,
-        afterMspt=world.World(w.spool).cap.get("mspt"),
+        afterMspt=world.World(w.spool, dimension=w.cap["dimension"]).cap.get("mspt"),
     )
     diff = differences()
     if diff:

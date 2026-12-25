@@ -6,7 +6,7 @@ Only the operator can enroll a destination. The RC uses a private, same-host dir
 
 | Target | Runtime | Bridge and server policy |
 | --- | --- | --- |
-| Fabric 1.21.1 | Java 21 + Fabric API | `mods/bigbangbuilder-1.0.0-rc1.jar` · `config/bigbangbuilder.json` |
+| Fabric 1.21.1 | Java 21 + Fabric API | `mods/bigbangbuilder-1.0.0-rc1.dim1.jar` · `config/bigbangbuilder.json` |
 | Paper 26.3 | Java 25 · tested build 277 | `plugins/bigbangbuilder-paper-1.0.0-rc1.jar` · `plugins/BigBangBuilder/policy.json` |
 
 Ordinary players do not need the Builder inspector. Studio and laboratory clients belong in dedicated test installations. Never enable Studio privileges on a shared server. The example below is configuration documentation for operators who have the appropriate bridge.
@@ -21,7 +21,9 @@ Give the server process and the Builder access to a private directory with mode 
 }
 ```
 
-For Fabric, change the mode to `fabric` and use the corresponding module. A minimal server policy for the gate example follows. It deliberately allows only a few materials. The full Center would need its own reviewed palette.
+These examples use Paper. For dedicated Fabric, set the destination mode to `fabric` and add `"dimension":"minecraft:overworld"` to the destination and **each** region. Use `minecraft:the_nether` or `minecraft:the_end` for the other worlds, with one destination per dimension. Use absolute coordinates. Fabric checks regions in order of priority from `deny` through read-only `inspect`, `review`, then `auto`. Upgrade the client and bridge together and regenerate previews and batch approvals.
+
+A minimal server policy for the gate example follows. It deliberately allows only a few materials. The full Center would need its own reviewed palette.
 
 ```json
 {

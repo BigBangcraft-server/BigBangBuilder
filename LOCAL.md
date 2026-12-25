@@ -14,7 +14,7 @@ make paper fabric studio
 make dist
 ```
 
-O wrapper em bridge compila os dois projetos Gradle. Para Paper 26.3 use o plugin bigbangbuilder-paper-1.0.0-rc1.jar de paper/build/libs em plugins, com Java 25. Para Fabric 1.21.1 use bigbangbuilder-1.0.0-rc1.jar de bridge/build/libs em mods, com Fabric API e Java 21. O inspector.jar é exclusivo do cliente de teste 26.3. Jogadores comuns não precisam dele. Os pacotes não incluem Minecraft, o servidor, mundos, contas ou bibliotecas do launcher.
+O wrapper em bridge compila os dois projetos Gradle. Para Paper 26.3 use o plugin bigbangbuilder-paper-1.0.0-rc1.jar de paper/build/libs em plugins, com Java 25. Para Fabric 1.21.1 use bigbangbuilder-1.0.0-rc1.dim1.jar de bridge/build/libs em mods, com Fabric API e Java 21. O inspector.jar é exclusivo do cliente de teste 26.3. Jogadores comuns não precisam dele. Os pacotes não incluem Minecraft, o servidor, mundos, contas ou bibliotecas do launcher.
 
 ## Conectar as IAs
 

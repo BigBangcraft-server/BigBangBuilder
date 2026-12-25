@@ -1,7 +1,7 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.21' }
 sourceSets.main.java.srcDir('../protocol/src')
 group = 'craft.bbb'
-version = '1.0.0-rc1'
+version = '1.0.0-rc1.dim1'
 repositories { mavenCentral() }
 dependencies {
  if(file('../local/worldedit.jar').exists()) modLocalRuntime files('../local/worldedit.jar')

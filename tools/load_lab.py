@@ -38,7 +38,7 @@ def main(spool, trial):
 
     def monitor():
         while not stop.wait(0.25):
-            samples.append(world.World(spool).cap["mspt"])
+            samples.append(world.World(spool, dimension="minecraft:overworld").cap["mspt"])
 
     thread = threading.Thread(target=monitor)
     thread.start()
